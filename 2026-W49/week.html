@@ -24,11 +24,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,
 h1{margin:14px 0 2px;font-size:36px;line-height:1.1;letter-spacing:-.01em;max-width:62%}
 h1 span{background:linear-gradient(90deg,#fff,#dfe6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dates{font-size:18px;color:#eef2ff;font-weight:600}
-.quote{position:relative;margin:22px 0 0;max-width:64%;padding:16px 18px 14px 52px;border-radius:16px;
- background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px)}
-.quote::before{content:"\201C";position:absolute;left:14px;top:-6px;font:700 58px/1 Georgia,serif;color:rgba(255,255,255,.55)}
-.quote p{margin:0;font:italic 18px/1.45 Georgia,"Times New Roman",serif;color:#fff}
-.quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:#dfe6ff;font-weight:600}
+.quote{position:relative;margin:22px 0 0;max-width:64%;padding:18px 22px 16px 60px;border-radius:16px;
+ background:linear-gradient(135deg,var(--qa),var(--qb));box-shadow:0 12px 30px color-mix(in srgb,var(--qb) 45%,transparent)}
+.quote::before{content:"\201C";position:absolute;left:16px;top:-2px;font:700 60px/1 Georgia,serif;color:var(--qt);opacity:.55}
+.quote p{margin:0;font:italic 600 19px/1.45 Georgia,"Times New Roman",serif;color:var(--qt)}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--qt);opacity:.85}
 .days{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:22px 0 0;padding:0;position:relative;z-index:1}
 .days li{border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
 .days li.has{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
@@ -73,7 +73,7 @@ h1 span{background:linear-gradient(90deg,#fff,#dfe6ff);-webkit-background-clip:t
  <span class="kicker"><i></i>Weekly Threat Intel</span>
  <h1><span>Week 49 Threat Intel</span></h1>
  <div class="dates">30 Nov – 6 Dec 2026</div>
- <blockquote class="quote"><p>Security is the absence of unmitigatable surprise.</p><cite>— Dan Geer</cite></blockquote>
+ <blockquote class="quote" style="--qa:#3ee6c1;--qb:#14b8a6;--qt:#062a24"><p>Security is the absence of unmitigatable surprise.</p><cite>— Dan Geer</cite></blockquote>
  <ul class="days"><li><div><span class="dw">Mon</span><span class="dd">30</span><span class="dm">Nov</span></div></li><li><div><span class="dw">Tue</span><span class="dd">1</span><span class="dm">Dec</span></div></li><li><div><span class="dw">Wed</span><span class="dd">2</span><span class="dm">Dec</span></div></li><li><div><span class="dw">Thu</span><span class="dd">3</span><span class="dm">Dec</span></div></li><li><div><span class="dw">Fri</span><span class="dd">4</span><span class="dm">Dec</span></div></li><li><div><span class="dw">Sat</span><span class="dd">5</span><span class="dm">Dec</span></div></li><li><div><span class="dw">Sun</span><span class="dd">6</span><span class="dm">Dec</span></div></li></ul>
 </header>
 
