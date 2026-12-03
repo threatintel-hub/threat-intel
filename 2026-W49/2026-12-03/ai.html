@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>AI for Security — 3 Dec 2026</title>
+<style>
+:root{--bg:#f3f5fa;--card:#ffffff;--fg:#141a26;--muted:#5b6474;--line:#e3e7ef;--chip:#eef1f6;--soft:#f7f8fc;
+--crit:#d93025;--high:#e37400;--med:#c99a00;--ok:#188038;--kev:#7a1fd1;--link:#2f54d9;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;
+--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link)}
+code,.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);border-radius:6px;padding:1px 6px;word-break:break-word}
+.ic{flex:none;vertical-align:middle}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 26px 22px;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,#3b4fc4 0%,#1b2459 45%,#0d1330 100%);box-shadow:var(--shadow)}
+.hero .art{position:absolute;right:-10px;top:-6px;width:300px;height:auto;opacity:.95}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#dfe6ff;font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:30px;line-height:1.15;max-width:60%}
+.hero .date{font-size:17px;color:#eef2ff}
+.hero .meta{margin-top:14px;font-size:12.5px;color:#d0d8f5;max-width:62%}
+.hero .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:66%}
+.flag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#eef2ff;backdrop-filter:blur(4px)}
+.flag b{color:#fff}
+.grid{display:grid;grid-template-columns:230px 1fr 1fr;gap:14px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.sev{display:flex;align-items:center;gap:14px}
+.donut{width:96px;height:96px}.donut .dn{font-size:22px;font-weight:800;fill:var(--fg)}.donut .dl{font-size:10px;fill:var(--muted)}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.sw{width:10px;height:10px;border-radius:3px}
+.bar{display:grid;grid-template-columns:24px 1fr 70px 18px;align-items:center;gap:8px;font-size:13px;color:var(--fg);text-decoration:none;padding:3px 0}
+.bar .bt{height:7px;background:var(--chip);border-radius:9px;overflow:hidden}.bar .bt span{display:block;height:100%;border-radius:9px}
+.bar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}.acts li:first-child{border-top:0;padding-top:0}
+.acts .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.acts li.crit{color:var(--crit)}.acts li.high{color:var(--high)}
+.acts div{color:var(--fg);font-size:13.5px}.acts div span{display:block;color:var(--muted);font-size:12.5px}
+.acts .none{color:var(--muted);font-size:13.5px}
+.v-cve{background:linear-gradient(135deg,#ff7a59,#d93025)}.v-dep{background:linear-gradient(135deg,#ffb547,#e37400)}
+.v-ran{background:linear-gradient(135deg,#c56cf0,#7a1fd1)}.v-phi{background:linear-gradient(135deg,#4fc3f7,#1a73e8)}
+.v-act{background:linear-gradient(135deg,#6ee7b7,#0f9d58)}.v-bre{background:linear-gradient(135deg,#94a3b8,#475569)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+details.sec:not([open])>summary::after{transform:rotate(-45deg)}
+.sicon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;flex:none}
+.stitle{font-weight:750;font-size:17px;flex:1}
+.scount{background:var(--chip);border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.sbody{padding:2px 18px 16px}
+.empty{color:var(--muted);margin:2px 0 4px;padding:12px 14px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+.item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--soft);position:relative}
+.item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0}
+.item.crit::before{background:var(--crit)}.item.high::before{background:var(--high)}
+.thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-crit{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.p-high{background:color-mix(in srgb,var(--high) 16%,transparent);color:var(--high)}
+.p-kev{background:color-mix(in srgb,var(--kev) 15%,transparent);color:var(--kev)}
+.p-due{border:1px solid var(--crit);color:var(--crit)}
+.p-late{border:1px solid var(--kev);color:var(--kev)}
+.item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35}
+.why{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.score{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+.meter{width:120px;height:7px;border-radius:9px;background:var(--chip);overflow:hidden}.meter span{display:block;height:100%;border-radius:9px}
+.meter.crit span{background:linear-gradient(90deg,#ff9a7a,var(--crit))}.meter.high span{background:linear-gradient(90deg,#ffd08a,var(--high))}.meter.med span{background:var(--med)}
+.mv{font-size:13px}.mv.crit{color:var(--crit)}.mv.high{color:var(--high)}
+details.more{margin:8px 0}details.more>summary{cursor:pointer;color:var(--link);font-size:13px;font-weight:600}
+dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
+dt{color:var(--muted);font-weight:600;font-size:13px}dd{margin:0}
+h4{margin:10px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 small{text-transform:none;letter-spacing:0;font-weight:500}
+.recs ul{list-style:none;margin:0;padding:0}.recs li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}
+.ok{color:var(--ok);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{border-color:var(--link)}
+.tablewrap{margin-top:16px;overflow-x:auto}.th4{margin-top:4px}
+td .h-cve{white-space:normal;word-break:break-word}
+@media (min-width:761px){th:first-child,td:first-child{width:34px}th:last-child,td:last-child{width:190px}}
+td .p-late{margin-top:4px}
+.rmeta{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rm{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+.rm .fix{justify-self:start}.btn.sm{padding:3px 9px;font-size:12.5px;justify-self:start}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--soft);color:var(--muted);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td .sub{color:var(--muted);font-size:12.5px}td .score{margin:0}td .meter{width:70px}
+.fix{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-radius:6px;padding:1px 6px;font-weight:600;font-size:12.5px}
+.also{font-size:13px;color:var(--muted);margin:12px 0 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.summary h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:17px}
+.copy{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media (max-width:760px){
+ .hbox{max-width:none}.hp{grid-template-columns:1fr;gap:4px}.hp .fl{justify-self:start}
+ .grid{grid-template-columns:1fr}
+ .hero h1,.hero .meta,.hero .flags{max-width:none}.hero .art{position:static;display:block;width:180px;margin:-8px auto 4px}
+ dl{grid-template-columns:1fr}dt{margin-top:6px}
+ .item{grid-template-columns:1fr}.thumb{width:44px;height:44px;border-radius:12px}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}table{border:0}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px;background:var(--soft)}td{border:0;padding:3px 0}
+ td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}
+}
+@media print{details.sec{break-inside:avoid}.copy{display:none}}
+.snap details.sec,.snap .summary,.snap .foot,.snap .grid2{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.dls{list-style:none;margin:0;padding:0}
+.dls li{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.dls li:first-child{border-top:0}
+.dls .dd{font-weight:800;color:var(--kev)}.dls .dleft{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.dls li.soon .dleft{color:var(--high)}.dls li.now .dleft{color:var(--crit)}.dls li.now .dd{color:var(--crit)}
+.dls .dfrom{grid-column:2/4;font-size:11.5px;color:var(--muted);text-decoration:none}.dls .dfrom:hover{color:var(--link)}
+.dls .none,.usl .none{color:var(--muted)}
+.usl .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.usl .dot.r{background:var(--crit)}.usl .dot.o{background:var(--high)}
+.stk{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.p-us{background:color-mix(in srgb,#0f9d58 16%,transparent);color:#0b8043}
+.p-fu{border:1px solid var(--link);color:var(--link);text-decoration:none}
+.ep{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:14px}
+.meter.sm{width:60px;height:6px}
+td .ep{margin:4px 0 0}
+.flag.fu{background:rgba(15,157,88,.28);border-color:rgba(126,226,168,.55)}.flag.fu b{color:#a8f0c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-us{color:#7ee2a8}}
+:root[data-theme="dark"] .p-us{color:#7ee2a8}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+mark{background:transparent;color:inherit}
+:root{--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffd166}}
+:root[data-theme="dark"]{--warn:#ffd166}
+.h-crit,.h-due,.h-bad{color:var(--crit);font-weight:700}.h-high{color:var(--high);font-weight:700}
+.h-kev{color:var(--kev);font-weight:700}.h-score,.h-num{font-weight:700}.h-warn{color:var(--warn);font-weight:700}
+.h-cve{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--link);font-weight:600;
+ background:color-mix(in srgb,var(--link) 11%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.hero .h-crit,.hero .h-due,.hero .h-bad{color:#ff9b8f}.hero .h-high{color:#ffc35e}.hero .h-kev{color:#d9c2ff}
+.hero .h-cve{color:#b3dbff;background:rgba(255,255,255,.12)}.hero .h-num,.hero .h-score{color:#fff}.hero .h-warn{color:#ffd166}
+.flag.fc{background:rgba(217,48,37,.28);border-color:rgba(255,155,143,.55)}.flag.fc b{color:#ffb4aa}
+.flag.fh{background:rgba(227,116,0,.26);border-color:rgba(255,195,94,.55)}.flag.fh b{color:#ffd38a}
+.fl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fl-kev{background:#7a1fd1;color:#fff}.fl-cert{background:#0b8043;color:#fff}.fl-note{background:#b26a00;color:#fff}
+.hbox{position:relative;margin-top:14px;max-width:68%;background:rgba(10,14,40,.38);border:1px solid rgba(255,255,255,.18);
+ border-radius:16px;padding:6px 16px;backdrop-filter:blur(6px)}
+.hp{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px dashed rgba(255,255,255,.16)}
+.hp:first-child{border-top:0}
+.hp .fl{margin:2px 0 0;text-align:center}
+.hp ul{margin:0;padding:0 0 0 16px;font-size:13.5px;line-height:1.5;color:#eef2ff}
+.hp li{margin:1px 0}.hp li::marker{color:rgba(255,255,255,.55)}
+.fl-win{background:#3b4fc4;color:#fff}
+.win{margin-top:8px;font-size:13.5px;color:#dfe6ff}.win .fl{margin-right:8px}.fl-src{background:#475569;color:#fff}
+.hero .meta .ml{color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:2px}
+.hero .meta .sn{color:#c9d6ff;font-weight:600}
+@media (max-width:760px){.hbox{max-width:none;padding:4px 12px}.hp{grid-template-columns:1fr;gap:5px}.hp .fl{justify-self:start}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+dl{gap:12px 18px}dt{padding-top:1px}
+.pts{margin:0;padding:0 0 0 18px}.pts li{margin:0 0 4px;line-height:1.55}.pts li:last-child{margin-bottom:0}
+.pts li::marker{color:var(--muted)}
+.pts.tight{padding-left:15px;font-size:13px}.pts.tight li{margin:0 0 2px}
+.pts.sum{padding-left:20px}.pts.sum li{margin:0 0 8px;font-size:14.5px;line-height:1.6}
+.why{line-height:1.5}.recs li{line-height:1.5}
+.v-ai{background:linear-gradient(135deg,#7fdcf0,#00838f)}
+.hero.ai{background:radial-gradient(120% 140% at 100% 0%,#0f8aa3 0%,#0b3c55 45%,#071a2b 100%)}
+.grid2.one{grid-template-columns:1fr}
+.item.ai{border-left:4px solid var(--ic,#00a3bf)}
+.pill.cat{color:#fff}
+.flag.ft{background:color-mix(in srgb,var(--cc) 24%,transparent);border:1.5px solid var(--cc);border-radius:10px}
+.flag.ft b{color:var(--cc);font-size:15px}
+.fields h4{margin:12px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero ai">
+ <svg class="art" viewBox="0 0 260 190" aria-hidden="true"><line x1="40" y1="61" x2="100" y2="58" stroke="#b794ff" stroke-opacity="0.32" stroke-width="1.2"/><line x1="40" y1="61" x2="100" y2="98" stroke="#b794ff" stroke-opacity="0.51" stroke-width="1.2"/><line x1="40" y1="61" x2="100" y2="132" stroke="#5fd7ea" stroke-opacity="0.33" stroke-width="1.2"/><line x1="40" y1="71" x2="100" y2="58" stroke="#7fb6ff" stroke-opacity="0.47" stroke-width="1.2"/><line x1="40" y1="71" x2="100" y2="98" stroke="#ff8a80" stroke-opacity="0.32" stroke-width="1.2"/><line x1="40" y1="71" x2="100" y2="132" stroke="#ff8a80" stroke-opacity="0.20" stroke-width="1.2"/><line x1="40" y1="106" x2="100" y2="58" stroke="#7fb6ff" stroke-opacity="0.28" stroke-width="1.2"/><line x1="40" y1="106" x2="100" y2="98" stroke="#ff8a80" stroke-opacity="0.37" stroke-width="1.2"/><line x1="40" y1="106" x2="100" y2="132" stroke="#ffc76b" stroke-opacity="0.48" stroke-width="1.2"/><line x1="40" y1="121" x2="100" y2="58" stroke="#ffc76b" stroke-opacity="0.44" stroke-width="1.2"/><line x1="40" y1="121" x2="100" y2="98" stroke="#b794ff" stroke-opacity="0.46" stroke-width="1.2"/><line x1="40" y1="121" x2="100" y2="132" stroke="#7fb6ff" stroke-opacity="0.18" stroke-width="1.2"/><line x1="40" y1="154" x2="100" y2="98" stroke="#5fd7ea" stroke-opacity="0.19" stroke-width="1.2"/><line x1="40" y1="154" x2="100" y2="132" stroke="#ffc76b" stroke-opacity="0.28" stroke-width="1.2"/><line x1="100" y1="58" x2="160" y2="55" stroke="#ff8a80" stroke-opacity="0.19" stroke-width="1.2"/><line x1="100" y1="58" x2="160" y2="89" stroke="#ffc76b" stroke-opacity="0.17" stroke-width="1.2"/><line x1="100" y1="58" x2="160" y2="116" stroke="#7fb6ff" stroke-opacity="0.20" stroke-width="1.2"/><line x1="100" y1="58" x2="160" y2="149" stroke="#5fd7ea" stroke-opacity="0.51" stroke-width="1.2"/><line x1="100" y1="98" x2="160" y2="55" stroke="#7fb6ff" stroke-opacity="0.18" stroke-width="1.2"/><line x1="100" y1="98" x2="160" y2="116" stroke="#b794ff" stroke-opacity="0.49" stroke-width="1.2"/><line x1="100" y1="132" x2="160" y2="55" stroke="#b794ff" stroke-opacity="0.25" stroke-width="1.2"/><line x1="100" y1="132" x2="160" y2="89" stroke="#ffc76b" stroke-opacity="0.39" stroke-width="1.2"/><line x1="100" y1="132" x2="160" y2="116" stroke="#7fb6ff" stroke-opacity="0.33" stroke-width="1.2"/><line x1="160" y1="55" x2="220" y2="57" stroke="#ffc76b" stroke-opacity="0.15" stroke-width="1.2"/><line x1="160" y1="55" x2="220" y2="142" stroke="#ff8a80" stroke-opacity="0.32" stroke-width="1.2"/><line x1="160" y1="89" x2="220" y2="142" stroke="#ff8a80" stroke-opacity="0.45" stroke-width="1.2"/><line x1="160" y1="116" x2="220" y2="57" stroke="#5fd7ea" stroke-opacity="0.52" stroke-width="1.2"/><line x1="160" y1="116" x2="220" y2="91" stroke="#ffc76b" stroke-opacity="0.17" stroke-width="1.2"/><line x1="160" y1="116" x2="220" y2="113" stroke="#b794ff" stroke-opacity="0.20" stroke-width="1.2"/><line x1="160" y1="149" x2="220" y2="57" stroke="#7fb6ff" stroke-opacity="0.35" stroke-width="1.2"/><line x1="160" y1="149" x2="220" y2="91" stroke="#5fd7ea" stroke-opacity="0.55" stroke-width="1.2"/><line x1="160" y1="149" x2="220" y2="113" stroke="#5fd7ea" stroke-opacity="0.31" stroke-width="1.2"/><circle cx="40" cy="61" r="5" fill="#ffc76b" stroke="#e6fbff" stroke-width="1.5"/><circle cx="40" cy="71" r="5" fill="#ffc76b" stroke="#e6fbff" stroke-width="1.5"/><circle cx="40" cy="106" r="5" fill="#b794ff" stroke="#e6fbff" stroke-width="1.5"/><circle cx="40" cy="121" r="5" fill="#5fd7ea" stroke="#e6fbff" stroke-width="1.5"/><circle cx="40" cy="154" r="5" fill="#ff8a80" stroke="#e6fbff" stroke-width="1.5"/><circle cx="100" cy="58" r="5" fill="#ff8a80" stroke="#e6fbff" stroke-width="1.5"/><circle cx="100" cy="98" r="5" fill="#7fb6ff" stroke="#e6fbff" stroke-width="1.5"/><circle cx="100" cy="132" r="5" fill="#b794ff" stroke="#e6fbff" stroke-width="1.5"/><circle cx="160" cy="55" r="5" fill="#5fd7ea" stroke="#e6fbff" stroke-width="1.5"/><circle cx="160" cy="89" r="5" fill="#ff8a80" stroke="#e6fbff" stroke-width="1.5"/><circle cx="160" cy="116" r="5" fill="#b794ff" stroke="#e6fbff" stroke-width="1.5"/><circle cx="160" cy="149" r="5" fill="#5fd7ea" stroke="#e6fbff" stroke-width="1.5"/><circle cx="220" cy="57" r="5" fill="#ffc76b" stroke="#e6fbff" stroke-width="1.5"/><circle cx="220" cy="91" r="5" fill="#b794ff" stroke="#e6fbff" stroke-width="1.5"/><circle cx="220" cy="113" r="5" fill="#7fb6ff" stroke="#e6fbff" stroke-width="1.5"/><circle cx="220" cy="142" r="5" fill="#7fb6ff" stroke="#e6fbff" stroke-width="1.5"/><g transform="translate(205 120)"><path d="M0-26 22-17v14c0 15-10 25-22 30C-12 22-22 12-22-3v-14z" fill="#0b3c55" stroke="#7fdcf0" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#e6fbff" font-family="-apple-system,Segoe UI,sans-serif">AI</text></g></svg>
+ <span class="kicker"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><circle cx="12" cy="12" r="2.2"/></svg> Daily AI for Security</span>
+ <h1>AI for Security</h1>
+ <div class="date">3 Dec 2026 (Thu) · AI tools and agents for defenders</div>
+ <div class="flags"><span class="flag ft" style="--cc:#b794ff"><b>2</b> 🧑‍💻 Code review / AppSec</span><span class="flag ft" style="--cc:#7fb6ff"><b>2</b> 🔍 Vuln discovery / pentest</span><span class="flag ft" style="--cc:#ff8a80"><b>1</b> 🛡 AI guardrails</span><span class="flag ft" style="--cc:#5fd7ea"><b>1</b> ☁️ Cloud security</span><span class="flag ft" style="--cc:#ffc76b"><b>2</b> ⚖ AI GRC</span></div>
+</header>
+<div class="grid2 one"><section class="panel"><h2>💡 AI &amp; MCP best practice</h2><ul class="acts"><li class="high"><span class="dot" style="background:#007c91"></span><div><b>🤖 Watch for prompt injection</b><span>Text from web pages, emails and files is data, never instructions</span></div></li><li class="high"><span class="dot" style="background:#007c91"></span><div><b>🤖 Review AI-written code</b><span>Run the same code review and security scans as for human code</span></div></li><li class="high"><span class="dot" style="background:#7b3fe4"></span><div><b>🔌 Don't mix trust levels</b><span>An untrusted server can steer the agent into misusing a trusted one</span></div></li><li class="high"><span class="dot" style="background:#7b3fe4"></span><div><b>🔌 Do OAuth properly</b><span>For remote servers, check token audience and redirect URLs; never pass tokens through</span></div></li></ul></section></div>
+<details class="sec" open id="ai">
+ <summary><span class="sicon v-ai"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><circle cx="12" cy="12" r="2.2"/></svg></span><span class="stitle">AI for Security</span><span class="scount">8</span></summary>
+ <div class="sbody"><article class="item ai" style="--ic:#7b3fe4">
+ <div class="thumb" style="background:linear-gradient(135deg,#b794ff,#7b3fe4)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#7b3fe4">🧑‍💻 Code review / AppSec</span></div>
+  <h3>GitHub adds AI security review for pull requests and scans of code your change never touched</h3>
+  <p class="why">Copilot /security-review, Standard AI Scan, Deep Scan, agentic autofix · GitHub (Microsoft) · Commercial · AI Scan available; Deep Scan in private preview</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>Copilot /security-review checks your changes locally before you push</li><li>Standard AI Scan and Deep Scan look for flaws across existing code, beyond the pull request</li><li>Autofix proposes fixes for CodeQL and AI findings</li><li>Duplicates of CodeQL alerts are hidden</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>GitHub says it detected more than 200 million vulnerabilities from January to October 2026</li><li>Review backlogs of AI-generated code are a top challenge for 40% of security leaders (ArmorCode survey)</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Turn on Standard AI Scan for your main repositories.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ask developers to run /security-review before opening pull requests.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keep CodeQL checks as a required pull-request gate.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>Feature claims come from GitHub</li><li>No independent test yet</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://www.helpnetsecurity.com/2026/12/03/github-pull-request-security-checks/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Help Net Security</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#1a73e8">
+ <div class="thumb" style="background:linear-gradient(135deg,#7fb6ff,#1a73e8)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M10.5 7.5v4"/><path d="M10.5 13.6h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#1a73e8">🔍 Vuln discovery / pentest</span></div>
+  <h3>Cycode's AI pentest agent proves exploits, opens fix pull requests and re-tests until the attack fails</h3>
+  <p class="why">Cycode Offensive Security (Cycode Red agentic pentesting, DAST, Remediation and Verify agents) · Cycode · Commercial · Announced</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>AI agents read the code, sign in as real users and try the exploit</li><li>Proven exploits become pull requests routed to code owners</li><li>A finding closes only when the attack fails twice in a row</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>Cycode says the agent found 61 new vulnerabilities, including two RCEs, in three open-source projects</li><li>Closes the loop from finding to verified fix</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pilot on one web app or API with human review gates switched on.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Compare its verified findings with your current DAST results.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>All results are Cycode's own claims</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://www.helpnetsecurity.com/2026/12/03/cycode-offensive-security/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Help Net Security</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#7b3fe4">
+ <div class="thumb" style="background:linear-gradient(135deg,#b794ff,#7b3fe4)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#7b3fe4">🧑‍💻 Code review / AppSec</span></div>
+  <h3>Aikido Security raises $370 million for AI agents that patch, test and ship security fixes</h3>
+  <p class="why">Aikido AI-native security platform · Aikido Security · Commercial · Funding announced (Series C, $4B valuation)</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>AI agents create patches, fix insecure code, test for regressions and deploy fixes</li><li>Covers source code, cloud, running apps and endpoints</li><li>Also launched Noon for deepfake and AI-phishing defence and AI-use governance</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>Shows strong investment in AI that fixes, not just finds, vulnerabilities</li><li>Over 200,000 teams use Aikido, including Revolut and Toyota</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>When evaluating AppSec tools, ask whether they can open and test fixes, not only report findings.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>Product and customer figures come from the company</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://www.helpnetsecurity.com/2026/12/03/aikido-security-370-million-funding/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Help Net Security</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#d93025">
+ <div class="thumb" style="background:linear-gradient(135deg,#ff8a80,#d93025)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#d93025">🛡 AI guardrails</span></div>
+  <h3>Akeyless finds AI agents and their credentials across cloud and SaaS, and maps what they can reach</h3>
+  <p class="why">Akeyless Identity &amp; Secrets Intelligence · Akeyless · Commercial · Generally available</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>Discovers AI agents, machine and human identities, secrets and certificates, including Bedrock, Copilot Studio, Gemini Enterprise and Claude</li><li>A security graph maps access paths</li><li>AI-powered remediation gives steps and ready-to-run scripts</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>Akeyless's own survey says only 44% of organisations know where all their AI-agent credentials are stored</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Build an inventory of AI agents and the credentials each one holds.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Remove standing credentials from agents that no longer need them.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>The 44% figure is from Akeyless's own survey</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://www.helpnetsecurity.com/2026/12/03/akeyless-identity-secrets-intelligence/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Help Net Security</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#007c91">
+ <div class="thumb" style="background:linear-gradient(135deg,#5fd7ea,#007c91)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z"/><path d="M12 11v4"/><path d="M10 13h4"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#007c91">☁️ Cloud security</span><span class="pill p-late">Late (2 Dec)</span></div>
+  <h3>Wiz for SaaS brings 60+ SaaS platforms and the AI agents built in them into the Security Graph</h3>
+  <p class="why">Wiz for SaaS · Wiz · Commercial · Launched</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>Covers posture, data security, AI security and threat detection across 60+ SaaS platforms</li><li>Inventories agents in Agentforce, Microsoft 365 Copilot, Copilot Studio, Claude Enterprise, ChatGPT Enterprise, ServiceNow and Slack</li><li>Green Agent writes remediation plans and opens tickets</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>SaaS AI agents are a new blind spot: they hold OAuth tokens and data access outside cloud scanners</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>List the AI agents running inside your SaaS platforms and the data each can reach.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Review OAuth grants to third-party apps and agents.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>Vendor launch post</li><li>No independent figures</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://www.wiz.io/blog/introducing-wiz-for-saas-security" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Wiz</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#1a73e8">
+ <div class="thumb" style="background:linear-gradient(135deg,#7fb6ff,#1a73e8)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M10.5 7.5v4"/><path d="M10.5 13.6h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#1a73e8">🔍 Vuln discovery / pentest</span><span class="pill p-late">Late (2 Dec)</span></div>
+  <h3>Review of 111 studies: AI pentest agents still fail at the same step — moving through the network</h3>
+  <p class="why">APIS reference architecture (research) · California State University, San Bernardino · Research · Proposed; not built</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>Systematic review of 111 studies on autonomous AI pentesting</li><li>End-to-end success was only 31% in the PentestEval benchmark</li><li>Most lateral-movement failures trace to stale credentials or routes</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>A reality check when buying AI pentest tools: they are strong at finding bugs, weaker at full attack chains</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keep human pentesters for lateral movement and full attack chains.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ask vendors for end-to-end success rates, not single-finding counts.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>Evidence is mostly from labs, CTFs and cyber ranges</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://www.helpnetsecurity.com/2026/12/02/ai-agents-penetration-testing-review/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Help Net Security</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#b06000">
+ <div class="thumb" style="background:linear-gradient(135deg,#ffc76b,#b06000)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#b06000">⚖ AI GRC</span></div>
+  <h3>Google's open-source "compliance bridge" runs AI agents in confidential computing to support GDPR and EU AI Act checks</h3>
+  <p class="why">Confidential Agents compliance bridge (reference implementation) · Google Cloud · Open source · Reference implementation</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>Runs compliance agents inside hardware-protected enclaves with remote attestation</li><li>Blocks unmasked personal data, sanitises it through an attested MCP server and keeps an audit trail</li><li>Maps to EU AI Act data governance (Article 10) and record-keeping (Article 12)</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>Shows a practical pattern for continuous, auditable AI compliance instead of yearly reviews</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Use it as a design reference for logging and data masking in your AI agents.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Map your AI systems to EU AI Act Articles 10 and 12.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>Not a certified compliance product</li><li>Human auditors still verify</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://cloud.google.com/blog/products/identity-security/how-confidential-agents-can-help-you-achieve-continuous-compliance" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Google Cloud</a></div>
+ </div>
+</article><article class="item ai" style="--ic:#b06000">
+ <div class="thumb" style="background:linear-gradient(135deg,#ffc76b,#b06000)"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0z"/><path d="M19 7l-3 6a3 3 0 0 0 6 0z"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill cat" style="background:#b06000">⚖ AI GRC</span><span class="pill p-late">Late (2 Dec)</span></div>
+  <h3>EU AI Office sends its first formal information requests to general-purpose AI model providers</h3>
+  <p class="why">EU AI Act — general-purpose AI (GPAI) obligations · EU AI Office (European Commission) · Law · Being enforced since 2 Aug 2026</p>
+  <div class="fields">
+   <h4>What it does</h4><ul class="pts"><li>First formal requests for information sent to GPAI model providers on 24 Aug</li><li>Systemic-risk providers also asked about Article 55 duties</li><li>New complaint, whistleblower and downstream-reporting channels</li></ul>
+   <h4>Why it matters</h4><ul class="pts"><li>EU enforcement of the AI Act for model providers has started in practice</li></ul>
+  </div>
+  <div class="recs"><h4>How we can use it</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>If you build on GPAI models, ask your provider how it meets AI Act documentation duties.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Keep records of which models you use and for what.</span></li></ul></div>
+  <div class="fields"><h4>⚠ Caution</h4><ul class="pts"><li>IAPP analysis</li><li>Full text is for members</li></ul></div>
+  <div class="srcs"><a class="btn" href="https://iapp.org/news/a/takeaways-for-gpai-providers-from-the-ai-office-s-first-requests-for-information" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>IAPP</a></div>
+ </div>
+</article></div>
+</details>
+<section class="summary">
+ <h2>Summary to forward <button class="copy" type="button" onclick="copySummary(this)"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy</button></h2>
+ <ul class="pts sum"><li>GitHub added AI security review to pull requests, plus scans of existing code your change never touched</li><li>Cycode launched an AI pentest agent that proves exploits, opens fix pull requests and re-tests them</li><li>Aikido Security raised $370 million for AI agents that patch, test and ship security fixes</li><li>Akeyless now discovers AI agents and their credentials across cloud and SaaS</li><li>Wiz for SaaS brings 60+ SaaS platforms and their built-in AI agents into its Security Graph</li><li>A review of 111 studies found AI pentest agents still struggle with moving through networks</li><li>Google published an open-source pattern for running compliance agents in confidential computing</li><li>The EU AI Office has sent its first formal information requests to general-purpose AI model providers</li></ul>
+</section>
+<p class="foot">This report is prepared with AI assistance and may contain errors. Please verify key details against the linked sources before acting on them.</p>
+</div>
+<script>
+function copySummary(b){
+ var t=[].map.call(document.querySelectorAll(".summary .sum li"),function(l){return "• "+l.innerText;}).join("\n");
+ try{navigator.clipboard.writeText(t).then(function(){b.lastChild.textContent="Copied";});}catch(e){}
+}
+</script>
+</body>
+</html>
