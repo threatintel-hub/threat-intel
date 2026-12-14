@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Threat Intel — 11 Dec 2026</title>
+<style>
+:root{--bg:#f3f5fa;--card:#ffffff;--fg:#141a26;--muted:#5b6474;--line:#e3e7ef;--chip:#eef1f6;--soft:#f7f8fc;
+--crit:#d93025;--high:#e37400;--med:#c99a00;--ok:#188038;--kev:#7a1fd1;--link:#2f54d9;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;
+--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link)}
+code,.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);border-radius:6px;padding:1px 6px;word-break:break-word}
+.ic{flex:none;vertical-align:middle}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 26px 22px;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,#3b4fc4 0%,#1b2459 45%,#0d1330 100%);box-shadow:var(--shadow)}
+.hero .art{position:absolute;right:-10px;top:-6px;width:300px;height:auto;opacity:.95}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#dfe6ff;font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:30px;line-height:1.15;max-width:60%}
+.hero .date{font-size:17px;color:#eef2ff}
+.hero .meta{margin-top:14px;font-size:12.5px;color:#d0d8f5;max-width:62%}
+.hero .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:66%}
+.flag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#eef2ff;backdrop-filter:blur(4px)}
+.flag b{color:#fff}
+.grid{display:grid;grid-template-columns:230px 1fr 1fr;gap:14px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.sev{display:flex;align-items:center;gap:14px}
+.donut{width:96px;height:96px}.donut .dn{font-size:22px;font-weight:800;fill:var(--fg)}.donut .dl{font-size:10px;fill:var(--muted)}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.sw{width:10px;height:10px;border-radius:3px}
+.bar{display:grid;grid-template-columns:24px 1fr 70px 18px;align-items:center;gap:8px;font-size:13px;color:var(--fg);text-decoration:none;padding:3px 0}
+.bar .bt{height:7px;background:var(--chip);border-radius:9px;overflow:hidden}.bar .bt span{display:block;height:100%;border-radius:9px}
+.bar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}.acts li:first-child{border-top:0;padding-top:0}
+.acts .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.acts li.crit{color:var(--crit)}.acts li.high{color:var(--high)}
+.acts div{color:var(--fg);font-size:13.5px}.acts div span{display:block;color:var(--muted);font-size:12.5px}
+.acts .none{color:var(--muted);font-size:13.5px}
+.v-cve{background:linear-gradient(135deg,#ff7a59,#d93025)}.v-dep{background:linear-gradient(135deg,#ffb547,#e37400)}
+.v-ran{background:linear-gradient(135deg,#c56cf0,#7a1fd1)}.v-phi{background:linear-gradient(135deg,#4fc3f7,#1a73e8)}
+.v-act{background:linear-gradient(135deg,#6ee7b7,#0f9d58)}.v-bre{background:linear-gradient(135deg,#94a3b8,#475569)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+details.sec:not([open])>summary::after{transform:rotate(-45deg)}
+.sicon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;flex:none}
+.stitle{font-weight:750;font-size:17px;flex:1}
+.scount{background:var(--chip);border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.sbody{padding:2px 18px 16px}
+.empty{color:var(--muted);margin:2px 0 4px;padding:12px 14px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+.item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--soft);position:relative}
+.item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0}
+.item.crit::before{background:var(--crit)}.item.high::before{background:var(--high)}
+.thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-crit{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.p-high{background:color-mix(in srgb,var(--high) 16%,transparent);color:var(--high)}
+.p-kev{background:color-mix(in srgb,var(--kev) 15%,transparent);color:var(--kev)}
+.p-due{border:1px solid var(--crit);color:var(--crit)}
+.p-late{border:1px solid var(--kev);color:var(--kev)}
+.item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35}
+.why{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.score{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+.meter{width:120px;height:7px;border-radius:9px;background:var(--chip);overflow:hidden}.meter span{display:block;height:100%;border-radius:9px}
+.meter.crit span{background:linear-gradient(90deg,#ff9a7a,var(--crit))}.meter.high span{background:linear-gradient(90deg,#ffd08a,var(--high))}.meter.med span{background:var(--med)}
+.mv{font-size:13px}.mv.crit{color:var(--crit)}.mv.high{color:var(--high)}
+details.more{margin:8px 0}details.more>summary{cursor:pointer;color:var(--link);font-size:13px;font-weight:600}
+dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
+dt{color:var(--muted);font-weight:600;font-size:13px}dd{margin:0}
+h4{margin:10px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 small{text-transform:none;letter-spacing:0;font-weight:500}
+.recs ul{list-style:none;margin:0;padding:0}.recs li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}
+.ok{color:var(--ok);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{border-color:var(--link)}
+.tablewrap{margin-top:16px;overflow-x:auto}.th4{margin-top:4px}
+td .h-cve{white-space:normal;word-break:break-word}
+@media (min-width:761px){th:first-child,td:first-child{width:34px}th:last-child,td:last-child{width:190px}}
+td .p-late{margin-top:4px}
+.rmeta{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rm{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+.rm .fix{justify-self:start}.btn.sm{padding:3px 9px;font-size:12.5px;justify-self:start}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--soft);color:var(--muted);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td .sub{color:var(--muted);font-size:12.5px}td .score{margin:0}td .meter{width:70px}
+.fix{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-radius:6px;padding:1px 6px;font-weight:600;font-size:12.5px}
+.also{font-size:13px;color:var(--muted);margin:12px 0 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.summary h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:17px}
+.copy{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media (max-width:760px){
+ .hbox{max-width:none}.hp{grid-template-columns:1fr;gap:4px}.hp .fl{justify-self:start}
+ .grid{grid-template-columns:1fr}
+ .hero h1,.hero .meta,.hero .flags{max-width:none}.hero .art{position:static;display:block;width:180px;margin:-8px auto 4px}
+ dl{grid-template-columns:1fr}dt{margin-top:6px}
+ .item{grid-template-columns:1fr}.thumb{width:44px;height:44px;border-radius:12px}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}table{border:0}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px;background:var(--soft)}td{border:0;padding:3px 0}
+ td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}
+}
+@media print{details.sec{break-inside:avoid}.copy{display:none}}
+.snap details.sec,.snap .summary,.snap .foot,.snap .grid2{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.dls{list-style:none;margin:0;padding:0}
+.dls li{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.dls li:first-child{border-top:0}
+.dls .dd{font-weight:800;color:var(--kev)}.dls .dleft{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.dls li.soon .dleft{color:var(--high)}.dls li.now .dleft{color:var(--crit)}.dls li.now .dd{color:var(--crit)}
+.dls .dfrom{grid-column:2/4;font-size:11.5px;color:var(--muted);text-decoration:none}.dls .dfrom:hover{color:var(--link)}
+.dls .none,.usl .none{color:var(--muted)}
+.usl .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.usl .dot.r{background:var(--crit)}.usl .dot.o{background:var(--high)}
+.stk{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.p-us{background:color-mix(in srgb,#0f9d58 16%,transparent);color:#0b8043}
+.p-fu{border:1px solid var(--link);color:var(--link);text-decoration:none}
+.ep{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:14px}
+.meter.sm{width:60px;height:6px}
+td .ep{margin:4px 0 0}
+.flag.fu{background:rgba(15,157,88,.28);border-color:rgba(126,226,168,.55)}.flag.fu b{color:#a8f0c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-us{color:#7ee2a8}}
+:root[data-theme="dark"] .p-us{color:#7ee2a8}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+mark{background:transparent;color:inherit}
+:root{--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffd166}}
+:root[data-theme="dark"]{--warn:#ffd166}
+.h-crit,.h-due,.h-bad{color:var(--crit);font-weight:700}.h-high{color:var(--high);font-weight:700}
+.h-kev{color:var(--kev);font-weight:700}.h-score,.h-num{font-weight:700}.h-warn{color:var(--warn);font-weight:700}
+.h-cve{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--link);font-weight:600;
+ background:color-mix(in srgb,var(--link) 11%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.hero .h-crit,.hero .h-due,.hero .h-bad{color:#ff9b8f}.hero .h-high{color:#ffc35e}.hero .h-kev{color:#d9c2ff}
+.hero .h-cve{color:#b3dbff;background:rgba(255,255,255,.12)}.hero .h-num,.hero .h-score{color:#fff}.hero .h-warn{color:#ffd166}
+.flag.fc{background:rgba(217,48,37,.28);border-color:rgba(255,155,143,.55)}.flag.fc b{color:#ffb4aa}
+.flag.fh{background:rgba(227,116,0,.26);border-color:rgba(255,195,94,.55)}.flag.fh b{color:#ffd38a}
+.fl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fl-kev{background:#7a1fd1;color:#fff}.fl-cert{background:#0b8043;color:#fff}.fl-note{background:#b26a00;color:#fff}
+.hbox{position:relative;margin-top:14px;max-width:68%;background:rgba(10,14,40,.38);border:1px solid rgba(255,255,255,.18);
+ border-radius:16px;padding:6px 16px;backdrop-filter:blur(6px)}
+.hp{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px dashed rgba(255,255,255,.16)}
+.hp:first-child{border-top:0}
+.hp .fl{margin:2px 0 0;text-align:center}
+.hp ul{margin:0;padding:0 0 0 16px;font-size:13.5px;line-height:1.5;color:#eef2ff}
+.hp li{margin:1px 0}.hp li::marker{color:rgba(255,255,255,.55)}
+.fl-win{background:#3b4fc4;color:#fff}
+.win{margin-top:8px;font-size:13.5px;color:#dfe6ff}.win .fl{margin-right:8px}.fl-src{background:#475569;color:#fff}
+.hero .meta .ml{color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:2px}
+.hero .meta .sn{color:#c9d6ff;font-weight:600}
+@media (max-width:760px){.hbox{max-width:none;padding:4px 12px}.hp{grid-template-columns:1fr;gap:5px}.hp .fl{justify-self:start}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+dl{gap:12px 18px}dt{padding-top:1px}
+.pts{margin:0;padding:0 0 0 18px}.pts li{margin:0 0 4px;line-height:1.55}.pts li:last-child{margin-bottom:0}
+.pts li::marker{color:var(--muted)}
+.pts.tight{padding-left:15px;font-size:13px}.pts.tight li{margin:0 0 2px}
+.pts.sum{padding-left:20px}.pts.sum li{margin:0 0 8px;font-size:14.5px;line-height:1.6}
+.why{line-height:1.5}.recs li{line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" style="background:radial-gradient(120% 140% at 100% 0%,#0f8a6a 0%,#0b3b3a 45%,#06191c 100%)">
+ <svg class="art" viewBox="0 0 260 190" aria-hidden="true"><defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7dffd2" stop-opacity=".5"/><stop offset="1" stop-color="#7dffd2" stop-opacity="0"/></radialGradient><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ef0c8"/><stop offset="1" stop-color="#1f9e7a"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dffd2" stop-opacity=".55"/><stop offset="1" stop-color="#7dffd2" stop-opacity="0"/></linearGradient></defs><circle cx="130" cy="95" r="92" fill="url(#glow)"/><g fill="none" stroke="#7dffd2" stroke-opacity=".3"><circle cx="130" cy="95" r="60"/><circle cx="130" cy="95" r="86" stroke-dasharray="2 7"/></g><g stroke="#7dffd2" stroke-opacity=".4" stroke-width="1.1"><path d="M230.8 104.4 L246.4 129.8"/><path d="M230.8 104.4 L224.5 63.2"/><path d="M230.8 104.4 L200.9 147.9"/><path d="M230.8 104.4 L194.7 73.5"/><path d="M149.9 28.6 L194.7 73.5"/><path d="M149.9 28.6 L118.0 21.8"/><path d="M139.5 166.9 L36.9 132.9"/><path d="M139.5 166.9 L200.9 147.9"/><path d="M66.7 44.3 L25.7 59.5"/><path d="M66.7 44.3 L36.9 132.9"/><path d="M66.7 44.3 L118.0 21.8"/><path d="M25.7 59.5 L36.9 132.9"/><path d="M246.4 129.8 L200.9 147.9"/><path d="M224.5 63.2 L194.7 73.5"/></g><circle cx="230.8" cy="104.4" r="4.5" fill="#ff6b5e"/><circle cx="230.8" cy="104.4" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="149.9" cy="28.6" r="4.5" fill="#ff6b5e"/><circle cx="149.9" cy="28.6" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="139.5" cy="166.9" r="3.0" fill="#7dffd2" opacity=".85"/><circle cx="66.7" cy="44.3" r="2.6" fill="#7dffd2" opacity=".85"/><circle cx="25.7" cy="59.5" r="2.9" fill="#7dffd2" opacity=".85"/><circle cx="246.4" cy="129.8" r="4.5" fill="#ff6b5e"/><circle cx="246.4" cy="129.8" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="36.9" cy="132.9" r="3.1" fill="#7dffd2" opacity=".85"/><circle cx="224.5" cy="63.2" r="2.4" fill="#7dffd2" opacity=".85"/><circle cx="200.9" cy="147.9" r="3.2" fill="#7dffd2" opacity=".85"/><circle cx="194.7" cy="73.5" r="2.9" fill="#7dffd2" opacity=".85"/><circle cx="118.0" cy="21.8" r="3.4" fill="#7dffd2" opacity=".85"/><g transform="rotate(-3.0 130 95)"><g fill="none" stroke="#7dffd2" stroke-opacity=".7" stroke-width="1.5"><circle cx="130" cy="96" r="44"/><circle cx="130" cy="96" r="30" stroke-dasharray="4 5"/><path d="M130 44v14M130 134v14M78 96h14M168 96h14"/></g><g stroke="#e6ebff" stroke-width="2.5" stroke-linecap="round"><path d="M116 90 l-13 -6"/><path d="M144 90 l13 -6"/><path d="M116 100 l-13 0"/><path d="M144 100 l13 0"/><path d="M116 110 l-13 7"/><path d="M144 110 l13 7"/></g><ellipse cx="130" cy="101" rx="15" ry="19" fill="url(#mg)" stroke="#e6ebff" stroke-width="2"/><circle cx="130" cy="78" r="8" fill="url(#mg)" stroke="#e6ebff" stroke-width="2"/><path d="M130 84v36" stroke="#e6ebff" stroke-opacity=".6"/><circle cx="130" cy="96" r="3.5" fill="#ff6b5e"/></g><circle cx="166.0" cy="26.3" r="13" fill="#06191c" stroke="#7dffd2" stroke-width="1.5"/><g transform="translate(158.8 19.1) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/></g></svg>
+ <span class="kicker"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Daily Threat Intel</span>
+ <h1>Threat Intel Update</h1>
+ <div class="date">11 Dec 2026 (Fri)</div>
+ <div class="win"><span class="fl fl-win">Window</span>11 Dec 2026, plus a recheck of 10 Dec</div>
+ <div class="flags">
+  <span class="flag fc"><b>🔴 4</b> critical</span><span class="flag fh"><b>🟠 1</b> high</span>
+ </div>
+ <div class="hbox"><div class="hp"><span class="fl fl-kev">KEV</span><ul><li><mark class="h-cve">CVE-2026-140097</mark> (Vite) added 11 Dec, <mark class="h-due">due 14 Dec</mark></li><li><mark class="h-cve">CVE-2026-105519</mark> (Microsoft IIS) added 10 Dec, <mark class="h-due">due 13 Dec</mark> (Late)</li></ul></div><div class="hp"><span class="fl fl-cert">CERT-In</span><ul><li>CIVN-2026-0602 (Tenda A9 N300 range extender, <mark class="h-crit">Critical</mark>) published 11 Dec</li></ul></div><div class="hp"><span class="fl fl-note">Note</span><ul><li>Catch-up run prepared 14 Dec</li><li>CISA's 11 Dec alert body did not load, so the Vite entry is taken from the <mark class="h-kev">KEV</mark> catalog listing</li><li>Ivanti ITSM, Citrix NetScaler and US Cyber Command items left out because their dates could not be confirmed as 11 Dec</li></ul></div></div>
+</header>
+
+<div class="grid">
+ <section class="panel"><h2>Severity</h2>
+  <div class="sev"><svg class="donut" viewBox="0 0 90 90" role="img" aria-label="4 critical, 1 high">
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--high)" stroke-width="12"/>
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--crit)" stroke-width="12" stroke-dasharray="170.9 213.6" transform="rotate(-90 45 45)"/>
+ <text x="45" y="43" text-anchor="middle" class="dn">5</text><text x="45" y="58" text-anchor="middle" class="dl">items</text></svg><div class="legend">
+   <div><span class="sw" style="background:var(--crit)"></span>Critical <b>4</b></div>
+   <div><span class="sw" style="background:var(--high)"></span>High <b>1</b></div></div></div>
+ </section>
+ <section class="panel"><h2>By section</h2><a class="bar" href="#cve"><span class="bi v-cve"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="bn">Vulnerability / CVE</span><span class="bt"><span class="v-cve" style="width:100%"></span></span><b>3</b></a><a class="bar" href="#dependency"><span class="bi v-dep"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="bn">Vulnerable Dependency</span><span class="bt"><span class="v-dep" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#ransomware"><span class="bi v-ran"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="bn">Ransomware</span><span class="bt"><span class="v-ran" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#phishing"><span class="bi v-phi"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="bn">Phishing / Malware</span><span class="bt"><span class="v-phi" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#actors"><span class="bi v-act"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="bn">Threat Actors</span><span class="bt"><span class="v-act" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#breaches"><span class="bi v-bre"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="bn">Data Breaches</span><span class="bt"><span class="v-bre" style="width:67%"></span></span><b>2</b></a></section>
+ <section class="panel"><h2>Act now</h2><ul class="acts"><li class="crit"><span class="dot"></span><div><b>Vite dev servers (<mark class="h-kev">KEV</mark>, <mark class="h-due">due 14 Dec</mark>)</b><span>Upgrade Vite, stop exposing dev servers, rotate secrets</span></div></li><li class="crit"><span class="dot"></span><div><b>Microsoft IIS (<mark class="h-kev">KEV</mark>, <mark class="h-due">due 13 Dec</mark>)</b><span>Install the IIS out-of-band update, install the NemesIIS .NET fix, restart servers</span></div></li></ul></section>
+</div>
+<div class="grid2">
+ <section class="panel"><h2>⏰ CISA KEV deadlines</h2><ul class="dls"><li class="soon"><span class="dd">12 Dec</span><span class="dn">Cisco Secure Email Gateway:</span><span class="dleft">1 day</span><a class="dfrom" href="../../2026-W50/2026-12-10/card.html">from 10 Dec</a></li><li class="soon"><span class="dd">12 Dec</span><span class="dn">F5 confirms two</span><span class="dleft">1 day</span><a class="dfrom" href="../../2026-W50/2026-12-10/card.html">from 10 Dec</a></li><li class="soon"><span class="dd">12 Dec</span><span class="dn">Linux kernel</span><span class="dleft">1 day</span><a class="dfrom" href="../../2026-W50/2026-12-10/card.html">from 10 Dec</a></li><li class="soon"><span class="dd">12 Dec</span><span class="dn">NemesIIS:</span><span class="dleft">1 day</span><a class="dfrom" href="../../2026-W50/2026-12-10/card.html">from 10 Dec</a></li><li class="soon"><span class="dd">13 Dec</span><span class="dn">Microsoft IIS</span><span class="dleft">2 days</span><a class="dfrom" href="../../2026-W50/2026-12-11/card.html">from 11 Dec</a></li><li class=""><span class="dd">14 Dec</span><span class="dn">TYPO3 CMS</span><span class="dleft">3 days</span><a class="dfrom" href="../../2026-W49/2026-11-30/card.html">from 30 Nov</a></li><li class=""><span class="dd">14 Dec</span><span class="dn">Vite dev server flaw</span><span class="dleft">3 days</span><a class="dfrom" href="../../2026-W50/2026-12-11/card.html">from 11 Dec</a></li><li class=""><span class="dd">17 Dec</span><span class="dn">Acronis Backup plugin for cPanel / Plesk</span><span class="dleft">6 days</span><a class="dfrom" href="../../2026-W49/2026-12-04/card.html">from 4 Dec</a></li><li class=""><span class="dd">23 Dec</span><span class="dn">Meta WhatsApp</span><span class="dleft">12 days</span><a class="dfrom" href="../../2026-W50/2026-12-10/card.html">from 10 Dec</a></li></ul></section>
+ <section class="panel"><h2>🎯 Affects us</h2><ul class="acts usl"><li class="none">Add the products we run to <code>stack.txt</code> to switch this on.</li></ul></section>
+</div>
+
+<details class="sec" open id="cve">
+ <summary><span class="sicon v-cve"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="stitle">Vulnerability / CVE</span><span class="scount">3</span></summary>
+ <div class="sbody"><article class="item crit">
+ <div class="thumb v-cve"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-crit">🔴 Critical</span><span class="pill p-due">Due 14 Dec</span></div>
+  <h3>Vite dev server flaw <mark class="h-cve">CVE-2026-140097</mark> <mark class="h-bad">exploited</mark> to deploy the Havoc implant</h3>
+  <p class="why"><mark class="h-kev">CISA KEV</mark> 11 Dec, <mark class="h-due">due 14 Dec</mark> · Exploited in the wild since 1 Dec.</p>
+  <div class="score"><div class="meter crit" title="CVSS 9.1"><span style="width:91%"></span></div><b class="mv crit">9.1</b></div>
+  <details class="more"><summary>Full details</summary><dl><dt>1. Vulnerability details</dt><dd><ul class="pts"><li><code><mark class="h-cve">CVE-2026-140097</mark></code> (<mark class="h-score">CVSS 9.1</mark>) in Vite, the npm front-end build tool</li><li><mark class="h-kev">CISA KEV</mark> 11 Dec, <mark class="h-due">due 14 Dec</mark></li><li>VulnCheck reports exploitation starting 1 Dec</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>Improper encoding or escaping lets an attacker inject code through crafted module identifiers</li><li>A single HTTP request to an exposed dev server can read files or run code</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>Attackers scan for internet-facing Vite dev servers</li><li>Send a crafted request</li><li>Drop a Rust loader that runs a Havoc Demon implant (Unit 42, reported by The Hacker News)</li></ul></dd><dt>4. Affected configurations</dt><dd><ul class="pts"><li>Only apps that expose the Vite dev server to the network (--host or server.host)</li><li>Production bundles are not affected</li><li>Vite 4 and 5 have <mark class="h-bad">no fix</mark> on their own line</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Remote code execution on developer or staging machines</li><li>Files the dev server could read, such as .env files, may already be stolen</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Upgrade Vite to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7 (vite-plus 1.5.1); move Vite 4 and 5 projects to a fixed line.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Never expose a Vite dev server to the network or the internet.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rotate any secrets the dev server could read, since patching does not undo past exposure.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Check web and proxy logs for unusual requests to dev servers since 1 Dec.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><mark class="h-kev">CISA KEV</mark></a><a class="btn" href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article><article class="item crit">
+ <div class="thumb v-cve"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-crit">🔴 Critical</span><span class="pill p-due">Due 13 Dec</span><span class="pill p-late">Late (10 Dec)</span><a class="pill p-fu" href="../../2026-W50/2026-12-10/card.html">↩ Update to 10 Dec</a></div>
+  <h3>Microsoft IIS <mark class="h-cve">CVE-2026-105519</mark>: emergency patch for an <mark class="h-bad">exploited</mark> flaw, and it does not include the NemesIIS fix</h3>
+  <p class="why"><mark class="h-kev">CISA KEV</mark>, <mark class="h-due">due 13 Dec</mark> · Exploited in the wild · Microsoft guidance on 11 Dec says both fixes are needed.</p>
+  <div class="score"><div class="meter high" title="CVSS 8.1"><span style="width:81%"></span></div><b class="mv high">8.1</b></div>
+  <details class="more"><summary>Full details</summary><dl><dt>1. Vulnerability details</dt><dd><ul class="pts"><li><code><mark class="h-cve">CVE-2026-105519</mark></code> (<mark class="h-score">CVSS 8.1</mark>) in Microsoft IIS</li><li>Out-of-band update 10 Dec</li><li><mark class="h-kev">CISA KEV</mark>, <mark class="h-due">due 13 Dec</mark></li><li>Microsoft Security blog guidance 11 Dec</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>A path-equivalence flaw lets an unauthenticated attacker get past configuration-based access restrictions in IIS</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>Attacker sends crafted requests to an endpoint protected by ASP.NET Forms authentication and configuration-based access rules</li><li>Reaches protected functions</li></ul></dd><dt>4. Affected configurations</dt><dd><ul class="pts"><li>Supported Windows and Windows Server versions running IIS</li><li>Exploitation needs ASP.NET Forms authentication with configuration-based access restrictions</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Depending on setup: information exposure, access to protected functions, denial of service or remote code execution</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Install the IIS out-of-band update and do a full server restart (an IIS restart or app pool recycle is not enough).</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Also install the separate .NET Framework fix for NemesIIS <mark class="h-cve">CVE-2026-142748</mark>; the IIS update does not include it.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>If patching is delayed, use the Azure WAF rules as a stopgap only.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Microsoft MSRC</a><a class="btn" href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Microsoft Security</a><a class="btn" href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a></div>
+ </div>
+</article><div class="tablewrap"><h4 class="th4">More CVEs</h4><table><thead><tr><th>#</th><th>CVE · Product · Status · Fix</th><th>CVSS</th></tr></thead><tbody><tr><td data-l="#">3</td><td data-l="CVE"><b><mark class="h-cve">CVE-2026-146489</mark> to <mark class="h-cve">CVE-2026-146493</mark></b><div class="sub">Tenda A9 N300 range extender</div><div class="rmeta"><div class="rm"><span class="rl">Status</span><div><ul class="pts tight"><li>CERT-In CIVN-2026-0602</li><li>Credentials stored or sent without protection</li></ul></div></div><div class="rm"><span class="rl">Fix</span><span class="fix">See CERT-In note</span></div><div class="rm"><span class="rl">Source</span><a class="btn sm" href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES01&amp;VLCODE=CIVN-2026-0602" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>CERT-In</a></div></div></td><td data-l="CVSS"><div class="score"><span class="pill p-crit"><mark class="h-crit">Critical</mark></span></div></td></tr></tbody></table></div><p class="also"><b>Also seen:</b> none.</p></div>
+</details><details class="sec" open id="dependency">
+ <summary><span class="sicon v-dep"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="stitle">Vulnerable Dependency</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items.</p></div>
+</details><details class="sec" open id="ransomware">
+ <summary><span class="sicon v-ran"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="stitle">Ransomware</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items.</p></div>
+</details><details class="sec" open id="phishing">
+ <summary><span class="sicon v-phi"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="stitle">Phishing / Malware</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items.</p></div>
+</details><details class="sec" open id="actors">
+ <summary><span class="sicon v-act"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="stitle">Threat Actors</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items.</p></div>
+</details><details class="sec" open id="breaches">
+ <summary><span class="sicon v-bre"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="stitle">Data Breaches</span><span class="scount">2</span></summary>
+ <div class="sbody"><article class="item crit">
+ <div class="thumb v-bre"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-crit">🔴 Critical</span></div>
+  <h3>FBI jobs portal hack hit at least 100,000 people, lawmaker says</h3>
+  <p class="why">Sensitive government personnel exposed · Attributed to ShinyHunters.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>FBI recruitment portal</li><li>Disclosed by Rep</li><li>Jamie Raskin on 11 Dec</li><li>The FBI disputes his account</li></ul></dd><dt>2. What was exposed</dt><dd><ul class="pts"><li>Personal information of applicants was taken, including White House personnel, federal judges and congressional staff</li></ul></dd><dt>3. How access was gained</dt><dd><ul class="pts"><li>The lawmaker points to an <mark class="h-bad">unpatched</mark> Oracle PeopleSoft flaw</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>At least 100,000 people who used the FBI jobs portal</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Personal data of people in sensitive roles exposed, raising targeting and phishing risk</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Patch Oracle PeopleSoft and other internet-facing HR systems promptly.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Warn staff who may have applied to the FBI about targeted phishing.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Watch for ShinyHunters-style extortion emails and leak-site claims.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>SecurityWeek</a></div>
+ </div>
+</article><article class="item high">
+ <div class="thumb v-bre"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Avant data breach affects nearly 11 million people</h3>
+  <p class="why">10,986,148 people affected · SSNs and bank details exposed.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Avant, US online lender</li><li>Disclosed 11 Dec in state filings</li><li>About 1.2 million Texas residents</li></ul></dd><dt>2. What was exposed</dt><dd><ul class="pts"><li>Personal and financial data stolen, including Social Security numbers and bank account details</li></ul></dd><dt>3. How access was gained</dt><dd><ul class="pts"><li>Intruders got in using a third-party vendor's credentials</li><li>The N0n extortion group listed Avant on 2 Dec and published data after Avant refused to pay</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>10,986,148 Avant customers</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Identity theft and fraud risk for affected customers</li><li>Stolen data is public on the leak site</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Require MFA and least privilege for every vendor account.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Review and expire unused third-party credentials.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Watch for phishing that uses the Avant breach as a lure.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>SecurityWeek</a></div>
+ </div>
+</article></div>
+</details>
+
+<section class="summary">
+ <h2>Summary to forward <button class="copy" type="button" onclick="copySummary(this)"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy</button></h2>
+ <ul class="pts sum"><li>CISA added Vite <mark class="h-cve">CVE-2026-140097</mark> to <mark class="h-kev">KEV</mark> on 11 Dec with a 14 Dec deadline, after attackers used exposed dev servers to deploy the Havoc implant</li><li>Microsoft's 11 Dec guidance says the IIS emergency update for <mark class="h-cve">CVE-2026-105519</mark> does not include the NemesIIS fix, so both are needed</li><li>Avant disclosed a breach affecting nearly 11 million people, and a lawmaker said the FBI jobs portal hack hit at least 100,000 people</li></ul>
+</section>
+<p class="foot">IOCs are defanged. Sources: approved feeds only.</p>
+</div>
+<script>
+function copySummary(b){
+ var t=[].map.call(document.querySelectorAll(".summary .sum li"),function(l){return "• "+l.innerText;}).join("\n");
+ try{navigator.clipboard.writeText(t).then(function(){b.lastChild.textContent="Copied";});}catch(e){}
+}
+// "#snapshot": dark theme, banner + overview only, and record the height for the Chat picture
+if(location.hash==="#snapshot"){var r=document.documentElement;r.setAttribute("data-theme","dark");r.classList.add("snap");
+ var g=document.querySelector(".grid");r.setAttribute("data-shot-h",Math.ceil(g.getBoundingClientRect().bottom+window.scrollY+20));}
+</script>
+</body>
+</html>
