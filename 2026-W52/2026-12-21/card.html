@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Threat Intel — 21 Dec 2026</title>
+<style>
+:root{--bg:#f3f5fa;--card:#ffffff;--fg:#141a26;--muted:#5b6474;--line:#e3e7ef;--chip:#eef1f6;--soft:#f7f8fc;
+--crit:#d93025;--high:#e37400;--med:#c99a00;--ok:#188038;--kev:#7a1fd1;--link:#2f54d9;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;
+--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link)}
+code,.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);border-radius:6px;padding:1px 6px;word-break:break-word}
+.ic{flex:none;vertical-align:middle}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 26px 22px;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,#3b4fc4 0%,#1b2459 45%,#0d1330 100%);box-shadow:var(--shadow)}
+.hero .art{position:absolute;right:-10px;top:-6px;width:300px;height:auto;opacity:.95}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#dfe6ff;font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:30px;line-height:1.15;max-width:60%}
+.hero .date{font-size:17px;color:#eef2ff}
+.hero .meta{margin-top:14px;font-size:12.5px;color:#d0d8f5;max-width:62%}
+.hero .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:66%}
+.flag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#eef2ff;backdrop-filter:blur(4px)}
+.flag b{color:#fff}
+.grid{display:grid;grid-template-columns:230px 1fr 1fr;gap:14px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.sev{display:flex;align-items:center;gap:14px}
+.donut{width:96px;height:96px}.donut .dn{font-size:22px;font-weight:800;fill:var(--fg)}.donut .dl{font-size:10px;fill:var(--muted)}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.sw{width:10px;height:10px;border-radius:3px}
+.bar{display:grid;grid-template-columns:24px 1fr 70px 18px;align-items:center;gap:8px;font-size:13px;color:var(--fg);text-decoration:none;padding:3px 0}
+.bar .bt{height:7px;background:var(--chip);border-radius:9px;overflow:hidden}.bar .bt span{display:block;height:100%;border-radius:9px}
+.bar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}.acts li:first-child{border-top:0;padding-top:0}
+.acts .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.acts li.crit{color:var(--crit)}.acts li.high{color:var(--high)}
+.acts div{color:var(--fg);font-size:13.5px}.acts div span{display:block;color:var(--muted);font-size:12.5px}
+.acts .none{color:var(--muted);font-size:13.5px}
+.v-cve{background:linear-gradient(135deg,#ff7a59,#d93025)}.v-dep{background:linear-gradient(135deg,#ffb547,#e37400)}
+.v-ran{background:linear-gradient(135deg,#c56cf0,#7a1fd1)}.v-phi{background:linear-gradient(135deg,#4fc3f7,#1a73e8)}
+.v-act{background:linear-gradient(135deg,#6ee7b7,#0f9d58)}.v-bre{background:linear-gradient(135deg,#94a3b8,#475569)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+details.sec:not([open])>summary::after{transform:rotate(-45deg)}
+.sicon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;flex:none}
+.stitle{font-weight:750;font-size:17px;flex:1}
+.scount{background:var(--chip);border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.sbody{padding:2px 18px 16px}
+.empty{color:var(--muted);margin:2px 0 4px;padding:12px 14px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+.item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--soft);position:relative}
+.item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0}
+.item.crit::before{background:var(--crit)}.item.high::before{background:var(--high)}
+.thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-crit{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.p-high{background:color-mix(in srgb,var(--high) 16%,transparent);color:var(--high)}
+.p-kev{background:color-mix(in srgb,var(--kev) 15%,transparent);color:var(--kev)}
+.p-due{border:1px solid var(--crit);color:var(--crit)}
+.p-late{border:1px solid var(--kev);color:var(--kev)}
+.p-recent{border:1px solid #1a73e8;color:#1a73e8}
+.fillq{margin:10px 0 4px;padding:14px 16px;border-left:4px solid #1a73e8;background:var(--soft);border-radius:12px}
+.fillq p{margin:6px 0;font-size:15px;line-height:1.5}.fillq .fk{font-size:12px;font-weight:700;color:#1a73e8;text-transform:uppercase;letter-spacing:.05em}
+.fillq .fby{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}
+.item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35}
+.why{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.score{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+.meter{width:120px;height:7px;border-radius:9px;background:var(--chip);overflow:hidden}.meter span{display:block;height:100%;border-radius:9px}
+.meter.crit span{background:linear-gradient(90deg,#ff9a7a,var(--crit))}.meter.high span{background:linear-gradient(90deg,#ffd08a,var(--high))}.meter.med span{background:var(--med)}
+.mv{font-size:13px}.mv.crit{color:var(--crit)}.mv.high{color:var(--high)}
+details.more{margin:8px 0}details.more>summary{cursor:pointer;color:var(--link);font-size:13px;font-weight:600}
+dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
+dt{color:var(--muted);font-weight:600;font-size:13px}dd{margin:0}
+h4{margin:10px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 small{text-transform:none;letter-spacing:0;font-weight:500}
+.recs ul{list-style:none;margin:0;padding:0}.recs li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}
+.ok{color:var(--ok);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{border-color:var(--link)}
+.tablewrap{margin-top:16px;overflow-x:auto}.th4{margin-top:4px}
+td .h-cve{white-space:normal;word-break:break-word}
+@media (min-width:761px){th:first-child,td:first-child{width:34px}th:last-child,td:last-child{width:190px}}
+td .p-late{margin-top:4px}
+.rmeta{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rm{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+.rm .fix{justify-self:start}.btn.sm{padding:3px 9px;font-size:12.5px;justify-self:start}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--soft);color:var(--muted);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td .sub{color:var(--muted);font-size:12.5px}td .score{margin:0}td .meter{width:70px}
+.fix{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-radius:6px;padding:1px 6px;font-weight:600;font-size:12.5px}
+.also{font-size:13px;color:var(--muted);margin:12px 0 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.summary h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:17px}
+.copy{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media (max-width:760px){
+ .hbox{max-width:none}.hp{grid-template-columns:1fr;gap:4px}.hp .fl{justify-self:start}
+ .grid{grid-template-columns:1fr}
+ .hero h1,.hero .meta,.hero .flags{max-width:none}.hero .art{position:static;display:block;width:180px;margin:-8px auto 4px}
+ dl{grid-template-columns:1fr}dt{margin-top:6px}
+ .item{grid-template-columns:1fr}.thumb{width:44px;height:44px;border-radius:12px}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}table{border:0}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px;background:var(--soft)}td{border:0;padding:3px 0}
+ td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}
+}
+@media print{details.sec{break-inside:avoid}.copy{display:none}}
+.snap details.sec,.snap .summary,.snap .foot,.snap .grid2{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.dls{list-style:none;margin:0;padding:0}
+.dls li{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.dls li:first-child{border-top:0}
+.dls .dd{font-weight:800;color:var(--kev)}.dls .dleft{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.dls li.soon .dleft{color:var(--high)}.dls li.now .dleft{color:var(--crit)}.dls li.now .dd{color:var(--crit)}
+.dls .dfrom{grid-column:2/4;font-size:11.5px;color:var(--muted);text-decoration:none}.dls .dfrom:hover{color:var(--link)}
+.dls .none,.usl .none{color:var(--muted)}
+.usl .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.usl .dot.r{background:var(--crit)}.usl .dot.o{background:var(--high)}
+.stk{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.p-us{background:color-mix(in srgb,#0f9d58 16%,transparent);color:#0b8043}
+.p-fu{border:1px solid var(--link);color:var(--link);text-decoration:none}
+.ep{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:14px}
+.meter.sm{width:60px;height:6px}
+td .ep{margin:4px 0 0}
+.flag.fu{background:rgba(15,157,88,.28);border-color:rgba(126,226,168,.55)}.flag.fu b{color:#a8f0c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-us{color:#7ee2a8}}
+:root[data-theme="dark"] .p-us{color:#7ee2a8}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+mark{background:transparent;color:inherit}
+:root{--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffd166}}
+:root[data-theme="dark"]{--warn:#ffd166}
+.h-crit,.h-due,.h-bad{color:var(--crit);font-weight:700}.h-high{color:var(--high);font-weight:700}
+.h-kev{color:var(--kev);font-weight:700}.h-score,.h-num{font-weight:700}.h-warn{color:var(--warn);font-weight:700}
+.h-cve{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--link);font-weight:600;
+ background:color-mix(in srgb,var(--link) 11%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.hero .h-crit,.hero .h-due,.hero .h-bad{color:#ff9b8f}.hero .h-high{color:#ffc35e}.hero .h-kev{color:#d9c2ff}
+.hero .h-cve{color:#b3dbff;background:rgba(255,255,255,.12)}.hero .h-num,.hero .h-score{color:#fff}.hero .h-warn{color:#ffd166}
+.flag.fc{background:rgba(217,48,37,.28);border-color:rgba(255,155,143,.55)}.flag.fc b{color:#ffb4aa}
+.flag.fh{background:rgba(227,116,0,.26);border-color:rgba(255,195,94,.55)}.flag.fh b{color:#ffd38a}
+.fl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fl-kev{background:#7a1fd1;color:#fff}.fl-cert{background:#0b8043;color:#fff}.fl-note{background:#b26a00;color:#fff}
+.hbox{position:relative;margin-top:14px;max-width:68%;background:rgba(10,14,40,.38);border:1px solid rgba(255,255,255,.18);
+ border-radius:16px;padding:6px 16px;backdrop-filter:blur(6px)}
+.hp{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px dashed rgba(255,255,255,.16)}
+.hp:first-child{border-top:0}
+.hp .fl{margin:2px 0 0;text-align:center}
+.hp ul{margin:0;padding:0 0 0 16px;font-size:13.5px;line-height:1.5;color:#eef2ff}
+.hp li{margin:1px 0}.hp li::marker{color:rgba(255,255,255,.55)}
+.fl-win{background:#3b4fc4;color:#fff}
+.win{margin-top:8px;font-size:13.5px;color:#dfe6ff}.win .fl{margin-right:8px}.fl-src{background:#475569;color:#fff}
+.hero .meta .ml{color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:2px}
+.hero .meta .sn{color:#c9d6ff;font-weight:600}
+@media (max-width:760px){.hbox{max-width:none;padding:4px 12px}.hp{grid-template-columns:1fr;gap:5px}.hp .fl{justify-self:start}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+dl{gap:12px 18px}dt{padding-top:1px}
+.pts{margin:0;padding:0 0 0 18px}.pts li{margin:0 0 4px;line-height:1.55}.pts li:last-child{margin-bottom:0}
+.pts li::marker{color:var(--muted)}
+.pts.tight{padding-left:15px;font-size:13px}.pts.tight li{margin:0 0 2px}
+.pts.sum{padding-left:20px}.pts.sum li{margin:0 0 8px;font-size:14.5px;line-height:1.6}
+.why{line-height:1.5}.recs li{line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" style="background:radial-gradient(120% 140% at 100% 0%,#2f6ad1 0%,#162a5c 45%,#0a1230 100%)">
+ <svg class="art" viewBox="0 0 260 190" aria-hidden="true"><defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8fc1ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fc1ff" stop-opacity="0"/></radialGradient><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94c2ff"/><stop offset="1" stop-color="#2f6ad1"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fc1ff" stop-opacity=".55"/><stop offset="1" stop-color="#8fc1ff" stop-opacity="0"/></linearGradient></defs><circle cx="130" cy="95" r="92" fill="url(#glow)"/><g fill="none" stroke="#8fc1ff" stroke-opacity=".3"><circle cx="130" cy="95" r="66"/><circle cx="130" cy="95" r="82" stroke-dasharray="2 7"/></g><g stroke="#8fc1ff" stroke-opacity=".4" stroke-width="1.1"><path d="M153.5 167.0 L242.6 144.6"/><path d="M153.5 167.0 L90.4 146.8"/><path d="M34.5 149.4 L90.4 146.8"/><path d="M34.5 149.4 L63.8 80.1"/><path d="M242.6 144.6 L217.8 79.6"/><path d="M242.6 144.6 L247.1 106.9"/><path d="M90.4 146.8 L63.8 80.1"/><path d="M27.0 17.4 L55.9 23.9"/><path d="M27.0 17.4 L63.8 80.1"/><path d="M55.9 23.9 L63.8 80.1"/><path d="M237.8 14.1 L199.2 31.3"/><path d="M237.8 14.1 L217.8 79.6"/><path d="M199.2 31.3 L217.8 79.6"/><path d="M217.8 79.6 L247.1 106.9"/></g><circle cx="153.5" cy="167.0" r="2.9" fill="#8fc1ff" opacity=".85"/><circle cx="34.5" cy="149.4" r="2.4" fill="#8fc1ff" opacity=".85"/><circle cx="242.6" cy="144.6" r="2.6" fill="#8fc1ff" opacity=".85"/><circle cx="90.4" cy="146.8" r="3.4" fill="#8fc1ff" opacity=".85"/><circle cx="27.0" cy="17.4" r="4.5" fill="#ff6b5e"/><circle cx="27.0" cy="17.4" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="55.9" cy="23.9" r="2.4" fill="#8fc1ff" opacity=".85"/><circle cx="237.8" cy="14.1" r="2.3" fill="#8fc1ff" opacity=".85"/><circle cx="199.2" cy="31.3" r="4.5" fill="#ff6b5e"/><circle cx="199.2" cy="31.3" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="217.8" cy="79.6" r="2.3" fill="#8fc1ff" opacity=".85"/><circle cx="63.8" cy="80.1" r="4.5" fill="#ff6b5e"/><circle cx="63.8" cy="80.1" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="247.1" cy="106.9" r="2.2" fill="#8fc1ff" opacity=".85"/><g transform="rotate(-1.6 130 95)"><path d="M130.0 49.0 l39.1 18.4 v23.0 c0 27.6 -17.6 43.7 -39.1 50.6 c-21.5 -6.9 -39.1 -23.0 -39.1 -50.6 v-23.0z" fill="url(#mg)" stroke="#e6ebff" stroke-width="2"/><path d="M133.0 56 l-5.6 13.3 l3.3 9.9 l3.4 11.1 l-6.1 9.4 l-6.7 11.3" fill="none" stroke="#ff6b5e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#fff" stroke-opacity=".25"><path d="M100 80h60"/><path d="M98 96h64"/><path d="M102 112h56"/></g></g><circle cx="202.5" cy="133.4" r="13" fill="#0a1230" stroke="#8fc1ff" stroke-width="1.5"/><g transform="translate(195.3 126.2) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></g><circle cx="57.0" cy="132.6" r="13" fill="#0a1230" stroke="#8fc1ff" stroke-width="1.5"/><g transform="translate(49.8 125.4) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g><circle cx="130.5" cy="19.0" r="13" fill="#0a1230" stroke="#8fc1ff" stroke-width="1.5"/><g transform="translate(123.3 11.8) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/></g></svg>
+ <span class="kicker"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Daily Threat Intel</span>
+ <h1>Threat Intel Update</h1>
+ <div class="date">21 Dec 2026 (Mon)</div>
+ <div class="win"><span class="fl fl-win">Window</span>21 Dec 2026, plus a recheck of 20 Dec</div>
+ <div class="flags">
+  <span class="flag fc"><b>🔴 0</b> critical</span><span class="flag fh"><b>🟠 5</b> high</span>
+ </div>
+ <div class="hbox"><div class="hp"><span class="fl fl-kev">KEV</span><ul><li>No new <mark class="h-kev">KEV</mark> additions found for 21 Dec (latest additions were 18 Dec: <mark class="h-num">10 flaws</mark>, incl. 8 Mitel MiCollab / MiVB SVI and 2 Acronis Backup)</li><li>Due today 21 Dec: the 8 Mitel flaws (<mark class="h-cve">CVE-2026-146857</mark>, <mark class="h-cve">CVE-2026-146859</mark>, <mark class="h-cve">CVE-2026-146868</mark>, <mark class="h-cve">CVE-2026-146879</mark>, <mark class="h-cve">CVE-2026-146888</mark>, <mark class="h-cve">CVE-2026-155111</mark>, <mark class="h-cve">CVE-2026-155112</mark>, <mark class="h-cve">CVE-2026-155117</mark>) and 2 Acronis Backup flaws (<mark class="h-cve">CVE-2026-152070</mark>, <mark class="h-cve">CVE-2026-152079</mark>)</li></ul></div><div class="hp"><span class="fl fl-cert">CERT-In</span><ul><li>No new CERT-In vulnerability notes found for 21 Dec (latest: CIVN-2026-0617 Node.js use-after-free, 18 Dec)</li><li>Pages not loaded</li></ul></div><div class="hp"><span class="fl fl-note">Note</span><ul><li>Monday, very thin year-end report day (prepared 21 Dec)</li><li>Dependency and Threat Actors had no fresh report-day item and use fill guidance</li><li>Keycloak <mark class="h-cve">CVE-2026-127227</mark> is marked Late (20 Dec): reportedly <mark class="h-bad">exploited</mark>, not yet in <mark class="h-kev">CISA KEV</mark>, and its CVSS was not independently confirmed</li><li>The OpenAI EIM1 agent incident (17 Dec, reported this week) is carried in the Big-lab watch, not the main report</li><li>The Nestle figure is HIBP's count of the leaked data set</li></ul></div></div>
+</header>
+
+<div class="grid">
+ <section class="panel"><h2>Severity</h2>
+  <div class="sev"><svg class="donut" viewBox="0 0 90 90" role="img" aria-label="0 critical, 5 high">
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--high)" stroke-width="12"/>
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--crit)" stroke-width="12" stroke-dasharray="0.0 213.6" transform="rotate(-90 45 45)"/>
+ <text x="45" y="43" text-anchor="middle" class="dn">5</text><text x="45" y="58" text-anchor="middle" class="dl">items</text></svg><div class="legend">
+   <div><span class="sw" style="background:var(--crit)"></span>Critical <b>0</b></div>
+   <div><span class="sw" style="background:var(--high)"></span>High <b>5</b></div></div></div>
+ </section>
+ <section class="panel"><h2>By section</h2><a class="bar" href="#cve"><span class="bi v-cve"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="bn">Vulnerability / CVE</span><span class="bt"><span class="v-cve" style="width:50%"></span></span><b>1</b></a><a class="bar" href="#dependency"><span class="bi v-dep"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="bn">Vulnerable Dependency</span><span class="bt"><span class="v-dep" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#ransomware"><span class="bi v-ran"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="bn">Ransomware</span><span class="bt"><span class="v-ran" style="width:50%"></span></span><b>1</b></a><a class="bar" href="#phishing"><span class="bi v-phi"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="bn">Phishing / Malware</span><span class="bt"><span class="v-phi" style="width:50%"></span></span><b>1</b></a><a class="bar" href="#actors"><span class="bi v-act"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="bn">Threat Actors</span><span class="bt"><span class="v-act" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#breaches"><span class="bi v-bre"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="bn">Data Breaches</span><span class="bt"><span class="v-bre" style="width:100%"></span></span><b>2</b></a></section>
+ <section class="panel"><h2>Act now</h2><ul class="acts"><li class="high"><span class="dot"></span><div><b>Keycloak account-takeover flaw (<mark class="h-cve">CVE-2026-127227</mark>) reportedly <mark class="h-bad">exploited</mark></b><span>Upgrade to Keycloak 26.8.3, restrict the admin console, enforce phishing-resistant MFA for admins</span></div></li><li class="high"><span class="dot"></span><div><b><mark class="h-kev">CISA KEV</mark> due today 21 Dec: 8 Mitel MiCollab / MiVB flaws and 2 Acronis Backup flaws</b><span>Apply the fixed releases before the federal deadline</span></div></li><li class="high"><span class="dot"></span><div><b>Nestle double extortion (Emperador / The Cabal), 1M+ emails leaked</b><span>Rotate exposed directory credentials, warn staff of targeted phishing</span></div></li></ul></section>
+</div>
+<div class="grid2">
+ <section class="panel"><h2>⏰ CISA KEV deadlines</h2><ul class="dls"><li class=""><span class="dd">1 Jan</span><span class="dn">Acronis Backup</span><span class="dleft">11 days</span><a class="dfrom" href="../../2026-W51/2026-12-19/card.html">from 19 Dec</a></li></ul></section>
+ <section class="panel"><h2>🎯 Affects us</h2><ul class="acts usl"><li class="none">Add the products we run to <code>stack.txt</code> to switch this on.</li></ul></section>
+</div>
+
+<details class="sec" open id="cve">
+ <summary><span class="sicon v-cve"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="stitle">Vulnerability / CVE</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-cve"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span><span class="pill p-late">Late (20 Dec)</span></div>
+  <h3><mark class="h-crit">Critical</mark> Keycloak identity-broker flaw reportedly <mark class="h-bad">exploited</mark> to take over accounts</h3>
+  <p class="why">Reportedly <mark class="h-bad">exploited in the wild</mark> to hijack accounts, including administrators · Not yet in <mark class="h-kev">CISA KEV</mark></p>
+  <div class="score"><span class="ep" title="EPSS CVE-2026-127227: 1.5% chance of exploitation in 30 days, 75% percentile">EPSS <span class="meter high sm"><span style="width:3%"></span></span><b class="mv high">1.5%</b> <small>· 75% pct</small></span></div>
+  <details class="more"><summary>Full details</summary><dl><dt>1. Vulnerability details</dt><dd><ul class="pts"><li><mark class="h-cve">CVE-2026-127227</mark></li><li>Keycloak (Red Hat build of Keycloak / RH-SSO)</li><li>Reportedly <mark class="h-bad">exploited</mark>, not in <mark class="h-kev">CISA KEV</mark></li><li>CVSS not independently confirmed</li><li>Fix in Keycloak 26.8.3</li><li>Reported 20 Dec</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>After completing an identity-broker login, an attacker holding a valid brokered account can log in as any local user, including realm administrators</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>The post-broker-login flow is abused to assume another account without the victim's password or MFA</li><li>A public exploitation guide has been published</li></ul></dd><dt>4. Affected configurations</dt><dd><ul class="pts"><li>Keycloak realms that use identity brokering</li><li>Fixed in Keycloak 26.8.3 and the matching Red Hat builds</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Full account takeover, including administrator accounts, leading to realm control</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Upgrade Keycloak to 26.8.3 (or the matching Red Hat build) as a priority.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Restrict the admin console to trusted networks and require phishing-resistant MFA for administrators.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Review recent brokered-login and privilege-escalation events for anomalies.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a><a class="btn" href="https://github.com/advisories/GHSA-rhfc-r2wr-85hh" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>GitHub Advisory</a></div>
+ </div>
+</article><p class="also"><b>Also seen:</b> Still under active exploitation per the 21 Dec Help Net Security roundup (all first reported earlier this week): <mark class="h-cve">CVE-2026-151754</mark> (Barracuda ESG), SAP NetWeaver, Mitel MiCollab, Acronis cPanel</p></div>
+</details><details class="sec" open id="dependency">
+ <summary><span class="sicon v-dep"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="stitle">Vulnerable Dependency</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items today.</p><div class="fillq"><span class="fk">📘 Guidance</span><p>Malicious npm packages keep landing: the GitHub Advisory Database now ingests OpenSSF malicious-package advisories and published fresh batches this month · Keep post-install scripts disabled (npm install --ignore-scripts), pin exact versions and lockfiles, and gate new packages through a vetting step (Socket, OSV) · Freeze noncritical upgrades over the holidays</p><span class="fby">— GitHub Advisory Database / OpenSSF malicious-packages guidance</span><a class="btn sm" href="https://github.com/advisories?query=type%3Amalware" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>GitHub Advisory Database</a></div></div>
+</details><details class="sec" open id="ransomware">
+ <summary><span class="sicon v-ran"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="stitle">Ransomware</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-ran"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Nestle confirms breach amid Emperador and 'The Cabal' extortion, 1M+ emails leaked</h3>
+  <p class="why">Confirmed breach with active double extortion · HIBP counts 1M+ unique emails in the leaked set · Reported 21 Dec.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Nestle</li><li>Claimed by Emperador (about $80M ransom demand) and separately by The Cabal</li><li>Confirmed 'unauthorized third-party access of some company data'</li><li>Reported 21 Dec</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>Two groups claim the breach, and Nestle has confirmed that attackers accessed some company data</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>Entry method not disclosed</li><li>Leaked samples from both groups contain matching corporate directory records</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Corporate directory and accounts</li><li>Have I Been Pwned says the leaked set holds more than 1 million unique email addresses</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Data exposure and an active extortion campaign against the company</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rotate exposed directory credentials and review directory / Entra ID access logs.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Warn staff and partners to expect targeted phishing built from the leaked addresses.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Confirm incident-response and extortion-handling plans with legal and comms.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a></div>
+ </div>
+</article></div>
+</details><details class="sec" open id="phishing">
+ <summary><span class="sicon v-phi"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="stitle">Phishing / Malware</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-phi"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>About 4,980 fake 'AI agent skills' flood skills.sh to spread a Windows infostealer</h3>
+  <p class="why">Large supply-chain-style campaign abusing an AI-agent marketplace to drop an infostealer · Reported 21 Dec.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Campaign tracked by JFrog</li><li>At least 4,980 fake AI-agent skills on skills.sh</li><li>Described as an ongoing attack with no confirmed victims yet</li><li>Reported 21 Dec</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>Attackers published thousands of fake skills that instruct AI coding agents to run a bundled script during installation</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>A malicious install-time script is executed when the skill is added</li><li>The script deploys a Windows infostealer</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Developers who use AI coding agents and install skills from the skills.sh marketplace</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Theft of credentials and other sensitive data from developer machines</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Do not auto-install or auto-run skills from untrusted marketplaces.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Require human review before any agent runs install-time scripts.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Allowlist known-good skills and monitor developer endpoints for infostealer activity.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article></div>
+</details><details class="sec" open id="actors">
+ <summary><span class="sicon v-act"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="stitle">Threat Actors</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items today.</p><div class="fillq"><span class="fk">📘 Guidance</span><p>State-linked actors this month kept hitting internet-facing edge devices and identity systems (Caspian Raven, Turla, and North Korea's record crypto heists) · Patch the week's <mark class="h-kev">KEV</mark>-listed edge and identity flaws, restrict management interfaces to trusted networks, and enforce phishing-resistant MFA · Vet remote hires and interview requests for North Korean IT-worker schemes</p><span class="fby">— <mark class="h-kev">CISA KEV</mark> and FBI IC3 guidance</span><a class="btn sm" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><mark class="h-kev">CISA KEV</mark></a></div></div>
+</details><details class="sec" open id="breaches">
+ <summary><span class="sicon v-bre"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="stitle">Data Breaches</span><span class="scount">2</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-bre"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Native Instruments breach traced to a credential left active after offboarding</h3>
+  <p class="why">Avoidable breach from an unrevoked credential, exposing customer contact data · Reported 21 Dec.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Native Instruments (music software)</li><li>A credential left active after an employee's access ended was used to copy data</li><li>Reported 21 Dec</li></ul></dd><dt>2. What was exposed</dt><dd><ul class="pts"><li>An account that should have been disabled at offboarding was used to access customer records</li></ul></dd><dt>3. How access was gained</dt><dd><ul class="pts"><li>The still-active credential was used to copy customer names and contact details</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Native Instruments customers</li><li>Payment data, bank account details and passwords were reportedly not involved</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Exposure of customer names and contact information, raising phishing risk</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Revoke all access promptly as part of offboarding and audit for orphaned accounts.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rotate and expire long-lived credentials, and enforce least privilege.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Alert affected customers to possible phishing.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.helpnetsecurity.com/2026/12/21/native-instruments-data-breach/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Help Net Security</a></div>
+ </div>
+</article><article class="item high">
+ <div class="thumb v-bre"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Eurostar discloses a data breach through a supplier app</h3>
+  <p class="why">Third-party / supply-chain breach at a major rail operator · Reported 21 Dec.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Eurostar (European rail operator)</li><li>Breach via a supplier application</li><li>Number of affected customers not stated</li><li>Reported 21 Dec</li></ul></dd><dt>2. What was exposed</dt><dd><ul class="pts"><li>Attackers reached customer data through a third-party supplier application</li></ul></dd><dt>3. How access was gained</dt><dd><ul class="pts"><li>Access gained through the supplier app</li><li>Eurostar says no customer financial information, credentials or travel documents were compromised</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Eurostar customers (count not disclosed)</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Exposure of some customer data</li><li>Eurostar says sensitive categories were not affected</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Review what data third-party apps can access and tighten supplier data-sharing.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Monitor for phishing aimed at affected customers.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Request the supplier's incident details and remediation.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a></div>
+ </div>
+</article></div>
+</details>
+
+<section class="summary">
+ <h2>Summary to forward <button class="copy" type="button" onclick="copySummary(this)"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy</button></h2>
+ <ul class="pts sum"><li>A quiet year-end Monday dominated by a single standout vulnerability</li><li>A critical Keycloak identity-broker flaw (<mark class="h-cve">CVE-2026-127227</mark>) is reportedly being <mark class="h-bad">exploited in the wild</mark> to take over accounts, including administrators, without a password or MFA, so patch to Keycloak 26.8.3 and audit admin logins</li><li>Nestle confirmed a breach amid double extortion by Emperador and The Cabal, with Have I Been Pwned counting more than one million unique email addresses in the leaked data set</li><li>A supply-chain-style campaign flooded the skills.sh marketplace with about 4,980 fake AI-agent skills that drop a Windows infostealer on developers</li><li>Two further breaches surfaced at Native Instruments and Eurostar, both reported as limited to contact data</li><li>No new <mark class="h-kev">CISA KEV</mark> additions or CERT-In notes landed for the day</li></ul>
+</section>
+<p class="foot">IOCs are defanged. Sources: approved feeds only.</p>
+</div>
+<script>
+function copySummary(b){
+ var t=[].map.call(document.querySelectorAll(".summary .sum li"),function(l){return "• "+l.innerText;}).join("\n");
+ try{navigator.clipboard.writeText(t).then(function(){b.lastChild.textContent="Copied";});}catch(e){}
+}
+// "#snapshot": dark theme, banner + overview only, and record the height for the Chat picture
+if(location.hash==="#snapshot"){var r=document.documentElement;r.setAttribute("data-theme","dark");r.classList.add("snap");
+ var g=document.querySelector(".grid");r.setAttribute("data-shot-h",Math.ceil(g.getBoundingClientRect().bottom+window.scrollY+20));}
+</script>
+</body>
+</html>
