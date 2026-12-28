@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Threat Intel — 24 Dec 2026</title>
+<style>
+:root{--bg:#f3f5fa;--card:#ffffff;--fg:#141a26;--muted:#5b6474;--line:#e3e7ef;--chip:#eef1f6;--soft:#f7f8fc;
+--crit:#d93025;--high:#e37400;--med:#c99a00;--ok:#188038;--kev:#7a1fd1;--link:#2f54d9;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;
+--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link)}
+code,.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);border-radius:6px;padding:1px 6px;word-break:break-word}
+.ic{flex:none;vertical-align:middle}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 26px 22px;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,#3b4fc4 0%,#1b2459 45%,#0d1330 100%);box-shadow:var(--shadow)}
+.hero .art{position:absolute;right:-10px;top:-6px;width:300px;height:auto;opacity:.95}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#dfe6ff;font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:30px;line-height:1.15;max-width:60%}
+.hero .date{font-size:17px;color:#eef2ff}
+.hero .meta{margin-top:14px;font-size:12.5px;color:#d0d8f5;max-width:62%}
+.hero .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:66%}
+.flag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#eef2ff;backdrop-filter:blur(4px)}
+.flag b{color:#fff}
+.grid{display:grid;grid-template-columns:230px 1fr 1fr;gap:14px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.sev{display:flex;align-items:center;gap:14px}
+.donut{width:96px;height:96px}.donut .dn{font-size:22px;font-weight:800;fill:var(--fg)}.donut .dl{font-size:10px;fill:var(--muted)}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.sw{width:10px;height:10px;border-radius:3px}
+.bar{display:grid;grid-template-columns:24px 1fr 70px 18px;align-items:center;gap:8px;font-size:13px;color:var(--fg);text-decoration:none;padding:3px 0}
+.bar .bt{height:7px;background:var(--chip);border-radius:9px;overflow:hidden}.bar .bt span{display:block;height:100%;border-radius:9px}
+.bar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}.acts li:first-child{border-top:0;padding-top:0}
+.acts .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.acts li.crit{color:var(--crit)}.acts li.high{color:var(--high)}
+.acts div{color:var(--fg);font-size:13.5px}.acts div span{display:block;color:var(--muted);font-size:12.5px}
+.acts .none{color:var(--muted);font-size:13.5px}
+.v-cve{background:linear-gradient(135deg,#ff7a59,#d93025)}.v-dep{background:linear-gradient(135deg,#ffb547,#e37400)}
+.v-ran{background:linear-gradient(135deg,#c56cf0,#7a1fd1)}.v-phi{background:linear-gradient(135deg,#4fc3f7,#1a73e8)}
+.v-act{background:linear-gradient(135deg,#6ee7b7,#0f9d58)}.v-bre{background:linear-gradient(135deg,#94a3b8,#475569)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+details.sec:not([open])>summary::after{transform:rotate(-45deg)}
+.sicon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;flex:none}
+.stitle{font-weight:750;font-size:17px;flex:1}
+.scount{background:var(--chip);border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.sbody{padding:2px 18px 16px}
+.empty{color:var(--muted);margin:2px 0 4px;padding:12px 14px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+.item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--soft);position:relative}
+.item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0}
+.item.crit::before{background:var(--crit)}.item.high::before{background:var(--high)}
+.thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-crit{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.p-high{background:color-mix(in srgb,var(--high) 16%,transparent);color:var(--high)}
+.p-kev{background:color-mix(in srgb,var(--kev) 15%,transparent);color:var(--kev)}
+.p-due{border:1px solid var(--crit);color:var(--crit)}
+.p-late{border:1px solid var(--kev);color:var(--kev)}
+.p-recent{border:1px solid #1a73e8;color:#1a73e8}
+.fillq{margin:10px 0 4px;padding:14px 16px;border-left:4px solid #1a73e8;background:var(--soft);border-radius:12px}
+.fillq p{margin:6px 0;font-size:15px;line-height:1.5}.fillq .fk{font-size:12px;font-weight:700;color:#1a73e8;text-transform:uppercase;letter-spacing:.05em}
+.fillq .fby{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}
+.item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35}
+.why{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.score{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+.meter{width:120px;height:7px;border-radius:9px;background:var(--chip);overflow:hidden}.meter span{display:block;height:100%;border-radius:9px}
+.meter.crit span{background:linear-gradient(90deg,#ff9a7a,var(--crit))}.meter.high span{background:linear-gradient(90deg,#ffd08a,var(--high))}.meter.med span{background:var(--med)}
+.mv{font-size:13px}.mv.crit{color:var(--crit)}.mv.high{color:var(--high)}
+details.more{margin:8px 0}details.more>summary{cursor:pointer;color:var(--link);font-size:13px;font-weight:600}
+dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
+dt{color:var(--muted);font-weight:600;font-size:13px}dd{margin:0}
+h4{margin:10px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 small{text-transform:none;letter-spacing:0;font-weight:500}
+.recs ul{list-style:none;margin:0;padding:0}.recs li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}
+.ok{color:var(--ok);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{border-color:var(--link)}
+.tablewrap{margin-top:16px;overflow-x:auto}.th4{margin-top:4px}
+td .h-cve{white-space:normal;word-break:break-word}
+@media (min-width:761px){th:first-child,td:first-child{width:34px}th:last-child,td:last-child{width:190px}}
+td .p-late{margin-top:4px}
+.rmeta{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rm{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+.rm .fix{justify-self:start}.btn.sm{padding:3px 9px;font-size:12.5px;justify-self:start}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--soft);color:var(--muted);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td .sub{color:var(--muted);font-size:12.5px}td .score{margin:0}td .meter{width:70px}
+.fix{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-radius:6px;padding:1px 6px;font-weight:600;font-size:12.5px}
+.also{font-size:13px;color:var(--muted);margin:12px 0 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.summary h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:17px}
+.copy{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media (max-width:760px){
+ .hbox{max-width:none}.hp{grid-template-columns:1fr;gap:4px}.hp .fl{justify-self:start}
+ .grid{grid-template-columns:1fr}
+ .hero h1,.hero .meta,.hero .flags{max-width:none}.hero .art{position:static;display:block;width:180px;margin:-8px auto 4px}
+ dl{grid-template-columns:1fr}dt{margin-top:6px}
+ .item{grid-template-columns:1fr}.thumb{width:44px;height:44px;border-radius:12px}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}table{border:0}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px;background:var(--soft)}td{border:0;padding:3px 0}
+ td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}
+}
+@media print{details.sec{break-inside:avoid}.copy{display:none}}
+.snap details.sec,.snap .summary,.snap .foot,.snap .grid2{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.dls{list-style:none;margin:0;padding:0}
+.dls li{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.dls li:first-child{border-top:0}
+.dls .dd{font-weight:800;color:var(--kev)}.dls .dleft{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.dls li.soon .dleft{color:var(--high)}.dls li.now .dleft{color:var(--crit)}.dls li.now .dd{color:var(--crit)}
+.dls .dfrom{grid-column:2/4;font-size:11.5px;color:var(--muted);text-decoration:none}.dls .dfrom:hover{color:var(--link)}
+.dls .none,.usl .none{color:var(--muted)}
+.usl .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.usl .dot.r{background:var(--crit)}.usl .dot.o{background:var(--high)}
+.stk{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.p-us{background:color-mix(in srgb,#0f9d58 16%,transparent);color:#0b8043}
+.p-fu{border:1px solid var(--link);color:var(--link);text-decoration:none}
+.ep{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:14px}
+.meter.sm{width:60px;height:6px}
+td .ep{margin:4px 0 0}
+.flag.fu{background:rgba(15,157,88,.28);border-color:rgba(126,226,168,.55)}.flag.fu b{color:#a8f0c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-us{color:#7ee2a8}}
+:root[data-theme="dark"] .p-us{color:#7ee2a8}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+mark{background:transparent;color:inherit}
+:root{--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffd166}}
+:root[data-theme="dark"]{--warn:#ffd166}
+.h-crit,.h-due,.h-bad{color:var(--crit);font-weight:700}.h-high{color:var(--high);font-weight:700}
+.h-kev{color:var(--kev);font-weight:700}.h-score,.h-num{font-weight:700}.h-warn{color:var(--warn);font-weight:700}
+.h-cve{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--link);font-weight:600;
+ background:color-mix(in srgb,var(--link) 11%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.hero .h-crit,.hero .h-due,.hero .h-bad{color:#ff9b8f}.hero .h-high{color:#ffc35e}.hero .h-kev{color:#d9c2ff}
+.hero .h-cve{color:#b3dbff;background:rgba(255,255,255,.12)}.hero .h-num,.hero .h-score{color:#fff}.hero .h-warn{color:#ffd166}
+.flag.fc{background:rgba(217,48,37,.28);border-color:rgba(255,155,143,.55)}.flag.fc b{color:#ffb4aa}
+.flag.fh{background:rgba(227,116,0,.26);border-color:rgba(255,195,94,.55)}.flag.fh b{color:#ffd38a}
+.fl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fl-kev{background:#7a1fd1;color:#fff}.fl-cert{background:#0b8043;color:#fff}.fl-note{background:#b26a00;color:#fff}
+.hbox{position:relative;margin-top:14px;max-width:68%;background:rgba(10,14,40,.38);border:1px solid rgba(255,255,255,.18);
+ border-radius:16px;padding:6px 16px;backdrop-filter:blur(6px)}
+.hp{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px dashed rgba(255,255,255,.16)}
+.hp:first-child{border-top:0}
+.hp .fl{margin:2px 0 0;text-align:center}
+.hp ul{margin:0;padding:0 0 0 16px;font-size:13.5px;line-height:1.5;color:#eef2ff}
+.hp li{margin:1px 0}.hp li::marker{color:rgba(255,255,255,.55)}
+.fl-win{background:#3b4fc4;color:#fff}
+.win{margin-top:8px;font-size:13.5px;color:#dfe6ff}.win .fl{margin-right:8px}.fl-src{background:#475569;color:#fff}
+.hero .meta .ml{color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:2px}
+.hero .meta .sn{color:#c9d6ff;font-weight:600}
+@media (max-width:760px){.hbox{max-width:none;padding:4px 12px}.hp{grid-template-columns:1fr;gap:5px}.hp .fl{justify-self:start}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+dl{gap:12px 18px}dt{padding-top:1px}
+.pts{margin:0;padding:0 0 0 18px}.pts li{margin:0 0 4px;line-height:1.55}.pts li:last-child{margin-bottom:0}
+.pts li::marker{color:var(--muted)}
+.pts.tight{padding-left:15px;font-size:13px}.pts.tight li{margin:0 0 2px}
+.pts.sum{padding-left:20px}.pts.sum li{margin:0 0 8px;font-size:14.5px;line-height:1.6}
+.why{line-height:1.5}.recs li{line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" style="background:radial-gradient(120% 140% at 100% 0%,#4a5a7a 0%,#1e2638 45%,#0c1018 100%)">
+ <svg class="art" viewBox="0 0 260 190" aria-hidden="true"><defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c8d4ee" stop-opacity=".5"/><stop offset="1" stop-color="#c8d4ee" stop-opacity="0"/></radialGradient><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cfe8"/><stop offset="1" stop-color="#5a6a8c"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8d4ee" stop-opacity=".55"/><stop offset="1" stop-color="#c8d4ee" stop-opacity="0"/></linearGradient></defs><circle cx="130" cy="95" r="92" fill="url(#glow)"/><g fill="none" stroke="#c8d4ee" stroke-opacity=".3"><circle cx="130" cy="95" r="65"/><circle cx="130" cy="95" r="85" stroke-dasharray="3 4"/></g><g stroke="#c8d4ee" stroke-opacity=".4" stroke-width="1.1"><path d="M97.6 147.9 L22.3 114.2"/><path d="M97.6 147.9 L190.3 114.2"/><path d="M22.3 114.2 L13.5 85.7"/><path d="M205.4 86.3 L190.3 114.2"/><path d="M205.4 86.3 L245.8 162.7"/><path d="M205.4 86.3 L235.6 44.0"/><path d="M136.4 31.9 L183.4 18.6"/><path d="M136.4 31.9 L90.1 12.4"/><path d="M136.4 31.9 L74.3 41.4"/><path d="M183.4 18.6 L235.6 44.0"/><path d="M90.1 12.4 L74.3 41.4"/><path d="M74.3 41.4 L13.5 85.7"/><path d="M190.3 114.2 L245.8 162.7"/></g><circle cx="97.6" cy="147.9" r="4.5" fill="#ff6b5e"/><circle cx="97.6" cy="147.9" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="22.3" cy="114.2" r="4.5" fill="#ff6b5e"/><circle cx="22.3" cy="114.2" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="205.4" cy="86.3" r="2.6" fill="#c8d4ee" opacity=".85"/><circle cx="136.4" cy="31.9" r="2.5" fill="#c8d4ee" opacity=".85"/><circle cx="183.4" cy="18.6" r="2.3" fill="#c8d4ee" opacity=".85"/><circle cx="90.1" cy="12.4" r="2.9" fill="#c8d4ee" opacity=".85"/><circle cx="74.3" cy="41.4" r="2.7" fill="#c8d4ee" opacity=".85"/><circle cx="190.3" cy="114.2" r="3.1" fill="#c8d4ee" opacity=".85"/><circle cx="245.8" cy="162.7" r="3.1" fill="#c8d4ee" opacity=".85"/><circle cx="13.5" cy="85.7" r="4.5" fill="#ff6b5e"/><circle cx="13.5" cy="85.7" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="235.6" cy="44.0" r="3.3" fill="#c8d4ee" opacity=".85"/><g transform="rotate(-1.4 130 95)"><path d="M130.0 49.0 l39.1 18.4 v23.0 c0 27.6 -17.6 43.7 -39.1 50.6 c-21.5 -6.9 -39.1 -23.0 -39.1 -50.6 v-23.0z" fill="url(#mg)" stroke="#e6ebff" stroke-width="2"/><path d="M130.5 56 l4.6 10.4 l7.5 10.9 l-9.7 9.9 l-8.0 13.1 l-4.4 13.9" fill="none" stroke="#ff6b5e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#fff" stroke-opacity=".25"><path d="M100 80h60"/><path d="M98 96h64"/><path d="M102 112h56"/></g></g><circle cx="116.3" cy="20.0" r="13" fill="#0c1018" stroke="#c8d4ee" stroke-width="1.5"/><g transform="translate(109.1 12.8) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g><circle cx="143.7" cy="170.0" r="13" fill="#0c1018" stroke="#c8d4ee" stroke-width="1.5"/><g transform="translate(136.5 162.8) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/></g></svg>
+ <span class="kicker"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Daily Threat Intel</span>
+ <h1>Threat Intel Update</h1>
+ <div class="date">24 Dec 2026 (Thu)</div>
+ <div class="win"><span class="fl fl-win">Window</span>24 Dec 2026, plus a recheck of 23 Dec</div>
+ <div class="flags">
+  <span class="flag fc"><b>🔴 1</b> critical</span><span class="flag fh"><b>🟠 2</b> high</span>
+ </div>
+ <div class="hbox"><div class="hp"><span class="fl fl-kev">KEV</span><ul><li>No new <mark class="h-kev">KEV</mark> additions found for 24 Dec</li><li>The 23 Dec batch was 4 entries: Six Apart Movable Type <mark class="h-cve">CVE-2026-125615</mark> and <mark class="h-cve">CVE-2026-144980</mark>, and Quantum CatDV Server <mark class="h-cve">CVE-2026-156441</mark> and <mark class="h-cve">CVE-2026-156442</mark></li><li>Still open and <mark class="h-due">due 25 Dec</mark>: ServiceNow AI Platform <mark class="h-cve">CVE-2026-138442</mark> and Apple iOS / iPadOS <mark class="h-cve">CVE-2026-145459</mark></li><li>Microsoft Exchange <mark class="h-cve">CVE-2026-145693</mark> mitigation still has <mark class="h-bad">no patch</mark></li></ul></div><div class="hp"><span class="fl fl-cert">CERT-In</span><ul><li>No new CERT-In vulnerability notes found for 24 Dec (latest: CIVN-2026-0617 Node.js use-after-free, 18 Dec)</li><li>Pages not loaded</li></ul></div><div class="hp"><span class="fl fl-note">Note</span><ul><li>Thursday report day (prepared 24 Dec), a quiet holiday-week day</li><li>Lead item is the PaperCut NG/MF <mark class="h-bad">zero-day</mark> campaign: multiple <mark class="h-bad">unpatched</mark> flaws, CVE identifiers not yet disclosed, <mark class="h-bad">no fix</mark> until 28 Dec</li><li>Dependency, Ransomware and Threat Actors had no fresh report-day or 23 Dec item and use fill guidance (user chose Guidance)</li><li>ScyllaDB breach reported around 24 Dec (intrusion 16-19 Dec)</li><li>AI quote verified verbatim against the approved The Hacker News PaperCut page (SecurityWeek returned 403 to automated fetch, so none of its text was used)</li><li>Gemini Helium ai_item was removed before publishing because its only source (docs.cloud.google.com) may not be on publish_github APPROVED; Gemini Helium GA is still noted in the Google Big-lab watch row (sourced to deepmind.google)</li></ul></div></div>
+</header>
+
+<div class="grid">
+ <section class="panel"><h2>Severity</h2>
+  <div class="sev"><svg class="donut" viewBox="0 0 90 90" role="img" aria-label="1 critical, 2 high">
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--high)" stroke-width="12"/>
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--crit)" stroke-width="12" stroke-dasharray="71.2 213.6" transform="rotate(-90 45 45)"/>
+ <text x="45" y="43" text-anchor="middle" class="dn">3</text><text x="45" y="58" text-anchor="middle" class="dl">items</text></svg><div class="legend">
+   <div><span class="sw" style="background:var(--crit)"></span>Critical <b>1</b></div>
+   <div><span class="sw" style="background:var(--high)"></span>High <b>2</b></div></div></div>
+ </section>
+ <section class="panel"><h2>By section</h2><a class="bar" href="#cve"><span class="bi v-cve"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="bn">Vulnerability / CVE</span><span class="bt"><span class="v-cve" style="width:100%"></span></span><b>1</b></a><a class="bar" href="#dependency"><span class="bi v-dep"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="bn">Vulnerable Dependency</span><span class="bt"><span class="v-dep" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#ransomware"><span class="bi v-ran"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="bn">Ransomware</span><span class="bt"><span class="v-ran" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#phishing"><span class="bi v-phi"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="bn">Phishing / Malware</span><span class="bt"><span class="v-phi" style="width:100%"></span></span><b>1</b></a><a class="bar" href="#actors"><span class="bi v-act"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="bn">Threat Actors</span><span class="bt"><span class="v-act" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#breaches"><span class="bi v-bre"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="bn">Data Breaches</span><span class="bt"><span class="v-bre" style="width:100%"></span></span><b>1</b></a></section>
+ <section class="panel"><h2>Act now</h2><ul class="acts"><li class="crit"><span class="dot"></span><div><b>PaperCut NG/MF zero-days <mark class="h-bad">exploited</mark>, <mark class="h-bad">no patch</mark> until 28 Dec</b><span>Block public internet access to NG/MF servers now, including through reverse proxies, and plan the 28 Dec upgrade</span></div></li><li class="high"><span class="dot"></span><div><b>PartyLine skimmer on 300+ payment pages via WebRTC on UDP 40000</b><span>Enforce CSP and SRI on payment pages and alert on jsDelivr / GitHub loaders and UDP 40000 egress</span></div></li><li class="high"><span class="dot"></span><div><b>ScyllaDB Cloud breach exposed secrets, source code and production keys</b><span>Scylla Cloud customers rotate all credentials, revoke CI / Jenkins tokens, restrict AWS role trust</span></div></li></ul></section>
+</div>
+<div class="grid2">
+ <section class="panel"><h2>⏰ CISA KEV deadlines</h2><ul class="dls"><li class="soon"><span class="dd">25 Dec</span><span class="dn">Apple</span><span class="dleft">1 day</span><a class="dfrom" href="../../2026-W52/2026-12-22/card.html">from 22 Dec</a></li><li class="soon"><span class="dd">25 Dec</span><span class="dn">ServiceNow AI Platform zero-day allows unauthenticated remote code execution</span><span class="dleft">1 day</span><a class="dfrom" href="../../2026-W52/2026-12-23/card.html">from 23 Dec</a></li><li class=""><span class="dd">1 Jan</span><span class="dn">Acronis Backup</span><span class="dleft">8 days</span><a class="dfrom" href="../../2026-W51/2026-12-19/card.html">from 19 Dec</a></li></ul></section>
+ <section class="panel"><h2>🎯 Affects us</h2><ul class="acts usl"><li class="none">Add the products we run to <code>stack.txt</code> to switch this on.</li></ul></section>
+</div>
+
+<details class="sec" open id="cve">
+ <summary><span class="sicon v-cve"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="stitle">Vulnerability / CVE</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item crit">
+ <div class="thumb v-cve"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-crit">🔴 Critical</span></div>
+  <h3>PaperCut NG/MF zero-days under active, AI-assisted exploitation, <mark class="h-bad">no patch</mark> until 28 Dec</h3>
+  <p class="why">Multiple <mark class="h-bad">unpatched</mark> zero-days in internet-facing NG/MF print servers <mark class="h-bad">exploited</mark> now · <mark class="h-bad">No fix</mark> until 28 Dec</p>
+  <div class="score"><span class="ep" title="EPSS CVE-2026-81578: 84.4% chance of exploitation in 30 days, 100% percentile">EPSS <span class="meter crit sm"><span style="width:84%"></span></span><b class="mv crit">84.4%</b> <small>· 100% pct</small></span></div>
+  <details class="more"><summary>Full details</summary><dl><dt>1. Vulnerability details</dt><dd><ul class="pts"><li>PaperCut NG/MF print management</li><li>Multiple zero-days chained</li><li>CVE identifiers not yet disclosed</li><li>Actively <mark class="h-bad">exploited</mark></li><li>Unpatched until 28 Dec</li><li>Advisory 24 Dec</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>A sophisticated attack chain abuses several <mark class="h-bad">unpatched</mark> flaws in internet-facing NG/MF servers</li><li>PaperCut has not released CVE identifiers or technical details</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>Per PaperCut, Anthropic's security researchers detected suspicious activity and used its Claude AI model to identify potential exploits and reproduce them in a lab, then briefed PaperCut</li><li>This is the second wave of AI-assisted attacks on its customers</li><li>It is unclear whether it is linked to the September 2026 campaign (<mark class="h-cve">CVE-2026-81578</mark>, <mark class="h-cve">CVE-2026-82078</mark>)</li></ul></dd><dt>4. Affected configurations</dt><dd><ul class="pts"><li>Internet-facing PaperCut NG/MF servers</li><li>Customers on 26.0.7 and 25.0.14 must upgrade</li><li>Versions 24 and earlier will not receive a backport and must move to version 26 first</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Server compromise</li><li>PaperCut has not disclosed how many servers are affected or the attacker's identity</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Block public internet access to NG/MF servers now, including through reverse proxies, until patched.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Apply NG/MF 26.0.8 or 25.0.15 as soon as they ship (28 Dec, 23:00 UTC).</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Upgrade versions 24 and earlier to version 26 so they can receive the fixes.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hunt for signs of compromise on internet-exposed print servers.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a><a class="btn" href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a><a class="btn" href="https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>SecurityWeek</a></div>
+ </div>
+</article><p class="also"><b>Also seen:</b> Ongoing, reported earlier: Microsoft Exchange Server SE OWA XSS <mark class="h-cve">CVE-2026-145693</mark> (<mark class="h-score">CVSS 9.3</mark>) still <mark class="h-bad">exploited</mark> with <mark class="h-bad">no patch</mark>, keep Microsoft's mitigation in place; ServiceNow AI Platform <mark class="h-cve">CVE-2026-138442</mark> and Apple iOS <mark class="h-cve">CVE-2026-145459</mark> <mark class="h-kev">KEV</mark> deadlines both fall on 25 Dec</p></div>
+</details><details class="sec" open id="dependency">
+ <summary><span class="sicon v-dep"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="stitle">Vulnerable Dependency</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items today.</p><div class="fillq"><span class="fk">📘 Guidance</span><p>With holiday change-freezes in effect, lock down your dependency supply chain: pin exact versions with lockfiles and freeze noncritical upgrades · Require review on automated and Trusted-Publishing releases, and use scoped, short-lived publish tokens so a phished maintainer account has a limited blast radius</p><span class="fby">— Socket supply-chain guidance</span><a class="btn sm" href="https://socket.dev" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Socket</a></div></div>
+</details><details class="sec" open id="ransomware">
+ <summary><span class="sicon v-ran"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="stitle">Ransomware</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items today.</p><div class="fillq"><span class="fk">📘 Guidance</span><p>Ransomware crews keep striking over holidays when staffing is thin · Verify offline, tested backups and that you can actually restore from them, confirm incident-response on-call coverage, and rehearse isolating OT from IT · Phishing-resistant MFA and least-privilege remote access close the most common entry paths</p><span class="fby">— CISA #StopRansomware guidance</span><a class="btn sm" href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>CISA</a></div></div>
+</details><details class="sec" open id="phishing">
+ <summary><span class="sicon v-phi"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="stitle">Phishing / Malware</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-phi"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>PartyLine web-skimming campaign plants card stealers on 300+ payment pages in <mark class="h-num">8 countries</mark></h3>
+  <p class="why">Card skimmer on 300+ checkout pages, including government and utility payment portals · Stealthy WebRTC delivery evades monitoring.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>PartyLine skimmer (Guardio Labs)</li><li>300+ payment pages across <mark class="h-num">8 countries</mark></li><li>About 1.69 million loader requests 10 Nov-18 Dec</li><li>Researchers tracked five distinct skimmer crews active in Dec 2026</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>A card-skimming loader is injected into payment pages and pulls the skimmer in a way that evades normal web monitoring</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>An injected tag points to a JavaScript loader hosted on GitHub and delivered via the jsDelivr CDN</li><li>The loader retrieves the skimmer over a WebRTC data channel on UDP port 40000 and runs it</li><li>Because it avoids ordinary web requests, traffic-inspection tools and Content Security Policies may miss it</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Payment and checkout pages, including portals for parking fines, utility bills, county property taxes, social security, prison phone credits and ticketing, a platform behind 220+ furniture stores, and US newspaper checkouts</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Theft of payment-card data entered on affected checkout pages</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Inventory and pin third-party scripts, and enforce Content Security Policy and Subresource Integrity on payment pages.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Alert on loaders served from jsDelivr or GitHub and on WebRTC or UDP port 40000 egress from checkout pages.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Apply PCI DSS 4.0 client-side script controls (6.4.3 and 11.6.1) and review pages for unexpected tags.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a><a class="btn" href="https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article></div>
+</details><details class="sec" open id="actors">
+ <summary><span class="sicon v-act"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="stitle">Threat Actors</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items today.</p><div class="fillq"><span class="fk">📘 Guidance</span><p>After this month's vendor and SaaS intrusions, treat integration and service-principal credentials as crown jewels · Give every integration its own scoped identity, rotate and inventory app secrets and OAuth consents (not just passwords), and alert on anomalous service-principal sign-ins and new app registrations</p><span class="fby">— CISA cybersecurity best practices (identity and access)</span><a class="btn sm" href="https://www.cisa.gov/topics/cybersecurity-best-practices" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>CISA</a></div></div>
+</details><details class="sec" open id="breaches">
+ <summary><span class="sicon v-bre"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="stitle">Data Breaches</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-bre"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>ScyllaDB Cloud breach exposes source code, customer database passwords and production keys</h3>
+  <p class="why">Cloud control-plane breach; source code and secrets stolen · 11 customers affected.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>ScyllaDB Cloud (Scylla Cloud only)</li><li>Intrusion 16-19 Dec, detected 18 Dec</li><li>11 customers affected</li><li>Incident response by NebuSec</li><li>Disclosed around 24 Dec</li></ul></dd><dt>2. What was exposed</dt><dd><ul class="pts"><li>An attacker reached ScyllaDB's production control plane and accessed sensitive data and source code</li></ul></dd><dt>3. How access was gained</dt><dd><ul class="pts"><li>Entry was through a server-side request forgery (SSRF) bug in an internal build-monitoring service</li><li>The attacker cloned private GitHub repositories and reached the production control plane within 17 hours</li><li>They returned on 19 Dec using Jenkins credentials that had been deleted but never revoked</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Scylla Cloud customers</li><li>Data exfiltration was observed on a small set of clusters</li><li>ScyllaDB says only Scylla Cloud was affected and no release files were tampered with</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Access to credentials, source code, customer passwords and secrets, production keys, Terraform state files, CI pipeline tokens and customer business data</li><li>No evidence of customer-data tampering</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Scylla Cloud customers: rotate all database credentials, secrets and API keys immediately.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Revoke and reissue CI/CD and Jenkins tokens, and confirm deleted credentials are also revoked at the provider.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Review AWS IAM role trust and restrict which identities can assume the affected roles.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>SecurityWeek</a><a class="btn" href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article></div>
+</details>
+
+<section class="summary">
+ <h2>Summary to forward <button class="copy" type="button" onclick="copySummary(this)"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy</button></h2>
+ <ul class="pts sum"><li>The day's priority is a set of <mark class="h-bad">unpatched</mark> PaperCut NG/MF zero-days under active, AI-assisted exploitation: PaperCut has not released CVE identifiers and fixes do not ship until 28 December, so administrators should block public internet access to NG/MF servers now and plan the upgrade</li><li>A web-skimming campaign that Guardio Labs calls PartyLine has planted card-stealing loaders on more than 300 payment pages across eight countries, including government and utility payment portals, using a stealthy WebRTC channel on UDP port 40000 that evades normal monitoring</li><li>ScyllaDB disclosed a cloud breach in which an attacker used an SSRF flaw to reach its production control plane and access source code, customer database passwords, production keys and CI tokens, so Scylla Cloud customers should rotate all credentials</li><li>Open <mark class="h-kev">CISA KEV</mark> deadlines for the ServiceNow AI Platform and Apple iOS zero-days both fall on 25 December</li></ul>
+</section>
+<p class="foot">IOCs are defanged. Sources: approved feeds only.</p>
+</div>
+<script>
+function copySummary(b){
+ var t=[].map.call(document.querySelectorAll(".summary .sum li"),function(l){return "• "+l.innerText;}).join("\n");
+ try{navigator.clipboard.writeText(t).then(function(){b.lastChild.textContent="Copied";});}catch(e){}
+}
+// "#snapshot": dark theme, banner + overview only, and record the height for the Chat picture
+if(location.hash==="#snapshot"){var r=document.documentElement;r.setAttribute("data-theme","dark");r.classList.add("snap");
+ var g=document.querySelector(".grid");r.setAttribute("data-shot-h",Math.ceil(g.getBoundingClientRect().bottom+window.scrollY+20));}
+</script>
+</body>
+</html>
