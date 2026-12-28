@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Threat Intel — 25 Dec 2026</title>
+<style>
+:root{--bg:#f3f5fa;--card:#ffffff;--fg:#141a26;--muted:#5b6474;--line:#e3e7ef;--chip:#eef1f6;--soft:#f7f8fc;
+--crit:#d93025;--high:#e37400;--med:#c99a00;--ok:#188038;--kev:#7a1fd1;--link:#2f54d9;--shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;
+--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#141a24;--fg:#e7eaf0;--muted:#98a2b3;--line:#263042;--chip:#1d2533;--soft:#111723;--link:#8fb0ff;--kev:#b47bff;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link)}
+code,.chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:var(--chip);border-radius:6px;padding:1px 6px;word-break:break-word}
+.ic{flex:none;vertical-align:middle}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:26px 26px 22px;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,#3b4fc4 0%,#1b2459 45%,#0d1330 100%);box-shadow:var(--shadow)}
+.hero .art{position:absolute;right:-10px;top:-6px;width:300px;height:auto;opacity:.95}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#dfe6ff;font-weight:700}
+.hero h1{margin:8px 0 4px;font-size:30px;line-height:1.15;max-width:60%}
+.hero .date{font-size:17px;color:#eef2ff}
+.hero .meta{margin-top:14px;font-size:12.5px;color:#d0d8f5;max-width:62%}
+.hero .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-width:66%}
+.flag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:12.5px;color:#eef2ff;backdrop-filter:blur(4px)}
+.flag b{color:#fff}
+.grid{display:grid;grid-template-columns:230px 1fr 1fr;gap:14px;margin:16px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.sev{display:flex;align-items:center;gap:14px}
+.donut{width:96px;height:96px}.donut .dn{font-size:22px;font-weight:800;fill:var(--fg)}.donut .dl{font-size:10px;fill:var(--muted)}
+.legend div{display:flex;align-items:center;gap:8px;font-size:14px;margin:4px 0}
+.sw{width:10px;height:10px;border-radius:3px}
+.bar{display:grid;grid-template-columns:24px 1fr 70px 18px;align-items:center;gap:8px;font-size:13px;color:var(--fg);text-decoration:none;padding:3px 0}
+.bar .bt{height:7px;background:var(--chip);border-radius:9px;overflow:hidden}.bar .bt span{display:block;height:100%;border-radius:9px}
+.bar .bn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}.acts li:first-child{border-top:0;padding-top:0}
+.acts .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
+.acts li.crit{color:var(--crit)}.acts li.high{color:var(--high)}
+.acts div{color:var(--fg);font-size:13.5px}.acts div span{display:block;color:var(--muted);font-size:12.5px}
+.acts .none{color:var(--muted);font-size:13.5px}
+.v-cve{background:linear-gradient(135deg,#ff7a59,#d93025)}.v-dep{background:linear-gradient(135deg,#ffb547,#e37400)}
+.v-ran{background:linear-gradient(135deg,#c56cf0,#7a1fd1)}.v-phi{background:linear-gradient(135deg,#4fc3f7,#1a73e8)}
+.v-act{background:linear-gradient(135deg,#6ee7b7,#0f9d58)}.v-bre{background:linear-gradient(135deg,#94a3b8,#475569)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+details.sec:not([open])>summary::after{transform:rotate(-45deg)}
+.sicon{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;flex:none}
+.stitle{font-weight:750;font-size:17px;flex:1}
+.scount{background:var(--chip);border-radius:999px;padding:1px 10px;font-weight:700;font-size:13px;color:var(--muted)}
+.sbody{padding:2px 18px 16px}
+.empty{color:var(--muted);margin:2px 0 4px;padding:12px 14px;background:var(--soft);border-radius:12px;border:1px dashed var(--line)}
+.item{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:var(--soft);position:relative}
+.item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0}
+.item.crit::before{background:var(--crit)}.item.high::before{background:var(--high)}
+.thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;color:#fff;box-shadow:inset 0 -10px 20px rgba(0,0,0,.12)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-crit{background:color-mix(in srgb,var(--crit) 14%,transparent);color:var(--crit)}
+.p-high{background:color-mix(in srgb,var(--high) 16%,transparent);color:var(--high)}
+.p-kev{background:color-mix(in srgb,var(--kev) 15%,transparent);color:var(--kev)}
+.p-due{border:1px solid var(--crit);color:var(--crit)}
+.p-late{border:1px solid var(--kev);color:var(--kev)}
+.p-recent{border:1px solid #1a73e8;color:#1a73e8}
+.fillq{margin:10px 0 4px;padding:14px 16px;border-left:4px solid #1a73e8;background:var(--soft);border-radius:12px}
+.fillq p{margin:6px 0;font-size:15px;line-height:1.5}.fillq .fk{font-size:12px;font-weight:700;color:#1a73e8;text-transform:uppercase;letter-spacing:.05em}
+.fillq .fby{display:block;color:var(--muted);font-size:13px;margin:0 0 8px}
+.item h3{margin:0 0 4px;font-size:16.5px;line-height:1.35}
+.why{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.score{display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+.meter{width:120px;height:7px;border-radius:9px;background:var(--chip);overflow:hidden}.meter span{display:block;height:100%;border-radius:9px}
+.meter.crit span{background:linear-gradient(90deg,#ff9a7a,var(--crit))}.meter.high span{background:linear-gradient(90deg,#ffd08a,var(--high))}.meter.med span{background:var(--med)}
+.mv{font-size:13px}.mv.crit{color:var(--crit)}.mv.high{color:var(--high)}
+details.more{margin:8px 0}details.more>summary{cursor:pointer;color:var(--link);font-size:13px;font-weight:600}
+dl{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:10px 0 0;font-size:14px}
+dt{color:var(--muted);font-weight:600;font-size:13px}dd{margin:0}
+h4{margin:10px 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}h4 small{text-transform:none;letter-spacing:0;font-weight:500}
+.recs ul{list-style:none;margin:0;padding:0}.recs li{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:4px 0}
+.ok{color:var(--ok);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{border-color:var(--link)}
+.tablewrap{margin-top:16px;overflow-x:auto}.th4{margin-top:4px}
+td .h-cve{white-space:normal;word-break:break-word}
+@media (min-width:761px){th:first-child,td:first-child{width:34px}th:last-child,td:last-child{width:190px}}
+td .p-late{margin-top:4px}
+.rmeta{display:grid;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.rm{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+.rl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:2px}
+.rm .fix{justify-self:start}.btn.sm{padding:3px 9px;font-size:12.5px;justify-self:start}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--soft);color:var(--muted);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td .sub{color:var(--muted);font-size:12.5px}td .score{margin:0}td .meter{width:70px}
+.fix{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok);border-radius:6px;padding:1px 6px;font-weight:600;font-size:12.5px}
+.also{font-size:13px;color:var(--muted);margin:12px 0 0}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.summary h2{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:17px}
+.copy{display:inline-flex;gap:6px;align-items:center;font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--fg);cursor:pointer}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media (max-width:760px){
+ .hbox{max-width:none}.hp{grid-template-columns:1fr;gap:4px}.hp .fl{justify-self:start}
+ .grid{grid-template-columns:1fr}
+ .hero h1,.hero .meta,.hero .flags{max-width:none}.hero .art{position:static;display:block;width:180px;margin:-8px auto 4px}
+ dl{grid-template-columns:1fr}dt{margin-top:6px}
+ .item{grid-template-columns:1fr}.thumb{width:44px;height:44px;border-radius:12px}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}table{border:0}
+ tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px;background:var(--soft)}td{border:0;padding:3px 0}
+ td::before{content:attr(data-l);display:block;font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}
+}
+@media print{details.sec{break-inside:avoid}.copy{display:none}}
+.snap details.sec,.snap .summary,.snap .foot,.snap .grid2{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.dls{list-style:none;margin:0;padding:0}
+.dls li{display:grid;grid-template-columns:58px 1fr auto;gap:4px 10px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.dls li:first-child{border-top:0}
+.dls .dd{font-weight:800;color:var(--kev)}.dls .dleft{font-size:12px;font-weight:700;color:var(--muted);text-align:right}
+.dls li.soon .dleft{color:var(--high)}.dls li.now .dleft{color:var(--crit)}.dls li.now .dd{color:var(--crit)}
+.dls .dfrom{grid-column:2/4;font-size:11.5px;color:var(--muted);text-decoration:none}.dls .dfrom:hover{color:var(--link)}
+.dls .none,.usl .none{color:var(--muted)}
+.usl .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}.usl .dot.r{background:var(--crit)}.usl .dot.o{background:var(--high)}
+.stk{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.p-us{background:color-mix(in srgb,#0f9d58 16%,transparent);color:#0b8043}
+.p-fu{border:1px solid var(--link);color:var(--link);text-decoration:none}
+.ep{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:14px}
+.meter.sm{width:60px;height:6px}
+td .ep{margin:4px 0 0}
+.flag.fu{background:rgba(15,157,88,.28);border-color:rgba(126,226,168,.55)}.flag.fu b{color:#a8f0c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-us{color:#7ee2a8}}
+:root[data-theme="dark"] .p-us{color:#7ee2a8}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+mark{background:transparent;color:inherit}
+:root{--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffd166}}
+:root[data-theme="dark"]{--warn:#ffd166}
+.h-crit,.h-due,.h-bad{color:var(--crit);font-weight:700}.h-high{color:var(--high);font-weight:700}
+.h-kev{color:var(--kev);font-weight:700}.h-score,.h-num{font-weight:700}.h-warn{color:var(--warn);font-weight:700}
+.h-cve{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--link);font-weight:600;
+ background:color-mix(in srgb,var(--link) 11%,transparent);padding:0 5px;border-radius:5px;white-space:nowrap}
+.hero .h-crit,.hero .h-due,.hero .h-bad{color:#ff9b8f}.hero .h-high{color:#ffc35e}.hero .h-kev{color:#d9c2ff}
+.hero .h-cve{color:#b3dbff;background:rgba(255,255,255,.12)}.hero .h-num,.hero .h-score{color:#fff}.hero .h-warn{color:#ffd166}
+.flag.fc{background:rgba(217,48,37,.28);border-color:rgba(255,155,143,.55)}.flag.fc b{color:#ffb4aa}
+.flag.fh{background:rgba(227,116,0,.26);border-color:rgba(255,195,94,.55)}.flag.fh b{color:#ffd38a}
+.fl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:1px 7px;margin-right:7px;vertical-align:1px}
+.fl-kev{background:#7a1fd1;color:#fff}.fl-cert{background:#0b8043;color:#fff}.fl-note{background:#b26a00;color:#fff}
+.hbox{position:relative;margin-top:14px;max-width:68%;background:rgba(10,14,40,.38);border:1px solid rgba(255,255,255,.18);
+ border-radius:16px;padding:6px 16px;backdrop-filter:blur(6px)}
+.hp{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px dashed rgba(255,255,255,.16)}
+.hp:first-child{border-top:0}
+.hp .fl{margin:2px 0 0;text-align:center}
+.hp ul{margin:0;padding:0 0 0 16px;font-size:13.5px;line-height:1.5;color:#eef2ff}
+.hp li{margin:1px 0}.hp li::marker{color:rgba(255,255,255,.55)}
+.fl-win{background:#3b4fc4;color:#fff}
+.win{margin-top:8px;font-size:13.5px;color:#dfe6ff}.win .fl{margin-right:8px}.fl-src{background:#475569;color:#fff}
+.hero .meta .ml{color:#fff;text-transform:uppercase;font-size:11px;letter-spacing:.08em;margin-right:2px}
+.hero .meta .sn{color:#c9d6ff;font-weight:600}
+@media (max-width:760px){.hbox{max-width:none;padding:4px 12px}.hp{grid-template-columns:1fr;gap:5px}.hp .fl{justify-self:start}}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p,li,dd{text-wrap:pretty}
+dl{gap:12px 18px}dt{padding-top:1px}
+.pts{margin:0;padding:0 0 0 18px}.pts li{margin:0 0 4px;line-height:1.55}.pts li:last-child{margin-bottom:0}
+.pts li::marker{color:var(--muted)}
+.pts.tight{padding-left:15px;font-size:13px}.pts.tight li{margin:0 0 2px}
+.pts.sum{padding-left:20px}.pts.sum li{margin:0 0 8px;font-size:14.5px;line-height:1.6}
+.why{line-height:1.5}.recs li{line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero" style="background:radial-gradient(120% 140% at 100% 0%,#4a5a7a 0%,#1e2638 45%,#0c1018 100%)">
+ <svg class="art" viewBox="0 0 260 190" aria-hidden="true"><defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c8d4ee" stop-opacity=".5"/><stop offset="1" stop-color="#c8d4ee" stop-opacity="0"/></radialGradient><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cfe8"/><stop offset="1" stop-color="#5a6a8c"/></linearGradient><linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c8d4ee" stop-opacity=".55"/><stop offset="1" stop-color="#c8d4ee" stop-opacity="0"/></linearGradient></defs><circle cx="130" cy="95" r="92" fill="url(#glow)"/><g fill="none" stroke="#c8d4ee" stroke-opacity=".3"><circle cx="130" cy="95" r="66"/><circle cx="130" cy="95" r="83" stroke-dasharray="3 7"/></g><g stroke="#c8d4ee" stroke-opacity=".4" stroke-width="1.1"><path d="M207.3 105.1 L167.7 35.9"/><path d="M207.3 105.1 L135.1 16.3"/><path d="M13.2 136.0 L13.1 167.1"/><path d="M13.2 136.0 L67.5 115.3"/><path d="M90.8 148.2 L67.5 115.3"/><path d="M90.8 148.2 L82.8 177.4"/><path d="M50.8 41.4 L75.9 26.6"/><path d="M50.8 41.4 L51.2 72.8"/><path d="M75.9 26.6 L51.2 72.8"/><path d="M75.9 26.6 L135.1 16.3"/><path d="M167.7 35.9 L135.1 16.3"/><path d="M13.1 167.1 L82.8 177.4"/><path d="M51.2 72.8 L67.5 115.3"/><path d="M67.5 115.3 L82.8 177.4"/></g><circle cx="207.3" cy="105.1" r="4.5" fill="#ff6b5e"/><circle cx="207.3" cy="105.1" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="13.2" cy="136.0" r="4.5" fill="#ff6b5e"/><circle cx="13.2" cy="136.0" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="90.8" cy="148.2" r="3.3" fill="#c8d4ee" opacity=".85"/><circle cx="50.8" cy="41.4" r="3.2" fill="#c8d4ee" opacity=".85"/><circle cx="75.9" cy="26.6" r="2.4" fill="#c8d4ee" opacity=".85"/><circle cx="167.7" cy="35.9" r="3.4" fill="#c8d4ee" opacity=".85"/><circle cx="13.1" cy="167.1" r="2.7" fill="#c8d4ee" opacity=".85"/><circle cx="51.2" cy="72.8" r="4.5" fill="#ff6b5e"/><circle cx="51.2" cy="72.8" r="9.5" fill="none" stroke="#ff6b5e" stroke-opacity=".5"/><circle cx="67.5" cy="115.3" r="2.6" fill="#c8d4ee" opacity=".85"/><circle cx="82.8" cy="177.4" r="2.7" fill="#c8d4ee" opacity=".85"/><circle cx="135.1" cy="16.3" r="3.5" fill="#c8d4ee" opacity=".85"/><g transform="rotate(2.4 130 95)"><path d="M130.0 49.0 l39.1 18.4 v23.0 c0 27.6 -17.6 43.7 -39.1 50.6 c-21.5 -6.9 -39.1 -23.0 -39.1 -50.6 v-23.0z" fill="url(#mg)" stroke="#e6ebff" stroke-width="2"/><path d="M132.8 56 l-1.8 9.1 l1.1 13.8 l2.4 13.4 l-5.2 11.9 l3.8 11.5" fill="none" stroke="#ff6b5e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#fff" stroke-opacity=".25"><path d="M100 80h60"/><path d="M98 96h64"/><path d="M102 112h56"/></g></g><circle cx="62.0" cy="139.7" r="13" fill="#0c1018" stroke="#c8d4ee" stroke-width="1.5"/><g transform="translate(54.8 132.5) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></g><circle cx="80.6" cy="33.5" r="13" fill="#0c1018" stroke="#c8d4ee" stroke-width="1.5"/><g transform="translate(73.4 26.3) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g><circle cx="198.0" cy="50.3" r="13" fill="#0c1018" stroke="#c8d4ee" stroke-width="1.5"/><g transform="translate(190.8 43.1) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/></g><circle cx="179.4" cy="156.5" r="13" fill="#0c1018" stroke="#c8d4ee" stroke-width="1.5"/><g transform="translate(172.2 149.3) scale(.6)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/></g></svg>
+ <span class="kicker"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> Daily Threat Intel</span>
+ <h1>Threat Intel Update</h1>
+ <div class="date">25 Dec 2026 (Fri)</div>
+ <div class="win"><span class="fl fl-win">Window</span>25 Dec 2026, plus a recheck of 24 Dec</div>
+ <div class="flags">
+  <span class="flag fc"><b>🔴 1</b> critical</span><span class="flag fh"><b>🟠 4</b> high</span>
+ </div>
+ <div class="hbox"><div class="hp"><span class="fl fl-kev">KEV</span><ul><li>No new <mark class="h-kev">KEV</mark> additions found for 25 Dec (Christmas Day)</li><li>Last batch was 23 Dec (Six Apart Movable Type x2, Quantum CatDV Server x2)</li><li>Still open and <mark class="h-due">due 25 Dec</mark> today: ServiceNow AI Platform <mark class="h-cve">CVE-2026-138442</mark> and Apple iOS <mark class="h-cve">CVE-2026-145459</mark></li><li>Microsoft Exchange <mark class="h-cve">CVE-2026-145693</mark> mitigation still has <mark class="h-bad">no patch</mark></li></ul></div><div class="hp"><span class="fl fl-cert">CERT-In</span><ul><li>No new CERT-In vulnerability notes found for 25 Dec (latest: CIVN-2026-0617 Node.js use-after-free, 18 Dec)</li><li>Pages not loaded</li></ul></div><div class="hp"><span class="fl fl-note">Note</span><ul><li>Christmas Day report (prepared 25 Dec), a holiday with light but real activity</li><li>Lead is the Coinbase Christmas Day deposit-bug exploit</li><li>Dependency is the Google-discovered Anacron backdoor <mark class="h-cve">CVE-2026-159651</mark> (disclosed to Debian 23 Dec, fixes 24-25 Dec, Kali imported the fix 25 Dec)</li><li>Ransomware had no report-day or recent item and uses fill guidance (user chose Guidance)</li><li>KFC Japan breach carried as Recent (disclosed ~23 Dec)</li><li>Threat-actor item is the unattributed WordPress-scanning campaign (Censys); Acronis's 'Cinnabar Starling' is a SEPARATE AI-augmented campaign the same article links only by timing, used here only for the AI quote</li><li>AI quote verified verbatim against the approved The Hacker News page</li><li>Ai_items empty on the holiday, so the AI post leads with the quote and Big-lab watch</li></ul></div></div>
+</header>
+
+<div class="grid">
+ <section class="panel"><h2>Severity</h2>
+  <div class="sev"><svg class="donut" viewBox="0 0 90 90" role="img" aria-label="1 critical, 4 high">
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--high)" stroke-width="12"/>
+ <circle cx="45" cy="45" r="34" fill="none" stroke="var(--crit)" stroke-width="12" stroke-dasharray="42.7 213.6" transform="rotate(-90 45 45)"/>
+ <text x="45" y="43" text-anchor="middle" class="dn">5</text><text x="45" y="58" text-anchor="middle" class="dl">items</text></svg><div class="legend">
+   <div><span class="sw" style="background:var(--crit)"></span>Critical <b>1</b></div>
+   <div><span class="sw" style="background:var(--high)"></span>High <b>4</b></div></div></div>
+ </section>
+ <section class="panel"><h2>By section</h2><a class="bar" href="#cve"><span class="bi v-cve"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="bn">Vulnerability / CVE</span><span class="bt"><span class="v-cve" style="width:100%"></span></span><b>1</b></a><a class="bar" href="#dependency"><span class="bi v-dep"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="bn">Vulnerable Dependency</span><span class="bt"><span class="v-dep" style="width:100%"></span></span><b>1</b></a><a class="bar" href="#ransomware"><span class="bi v-ran"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="bn">Ransomware</span><span class="bt"><span class="v-ran" style="width:0%"></span></span><b>0</b></a><a class="bar" href="#phishing"><span class="bi v-phi"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="bn">Phishing / Malware</span><span class="bt"><span class="v-phi" style="width:100%"></span></span><b>1</b></a><a class="bar" href="#actors"><span class="bi v-act"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="bn">Threat Actors</span><span class="bt"><span class="v-act" style="width:100%"></span></span><b>1</b></a><a class="bar" href="#breaches"><span class="bi v-bre"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="bn">Data Breaches</span><span class="bt"><span class="v-bre" style="width:100%"></span></span><b>1</b></a></section>
+ <section class="panel"><h2>Act now</h2><ul class="acts"><li class="crit"><span class="dot"></span><div><b>Coinbase Christmas Day deposit-bug exploit drained corporate funds</b><span>Crypto platforms add deposit-crediting invariant checks and anomalous-withdrawal alerts; the bug is patched</span></div></li><li class="high"><span class="dot"></span><div><b>Anacron backdoor (<mark class="h-cve">CVE-2026-159651</mark>) in Debian / Ubuntu / Kali grants local root</b><span>Upgrade to the fixed Anacron package and audit for a ~4 KB /tmp file and unexpected root execution</span></div></li><li class="high"><span class="dot"></span><div><b>Unknown AI-assisted operator scanned 351,000+ WordPress sites, web shells on 6</b><span>Patch Contact Form 7 / Forminator / File Manager, block PHP in upload directories, hunt for web shells</span></div></li></ul></section>
+</div>
+<div class="grid2">
+ <section class="panel"><h2>⏰ CISA KEV deadlines</h2><ul class="dls"><li class="now"><span class="dd">25 Dec</span><span class="dn">Apple</span><span class="dleft">today</span><a class="dfrom" href="../../2026-W52/2026-12-22/card.html">from 22 Dec</a></li><li class="now"><span class="dd">25 Dec</span><span class="dn">ServiceNow AI Platform zero-day allows unauthenticated remote code execution</span><span class="dleft">today</span><a class="dfrom" href="../../2026-W52/2026-12-23/card.html">from 23 Dec</a></li><li class=""><span class="dd">1 Jan</span><span class="dn">Acronis Backup</span><span class="dleft">7 days</span><a class="dfrom" href="../../2026-W51/2026-12-19/card.html">from 19 Dec</a></li></ul></section>
+ <section class="panel"><h2>🎯 Affects us</h2><ul class="acts usl"><li class="none">Add the products we run to <code>stack.txt</code> to switch this on.</li></ul></section>
+</div>
+
+<details class="sec" open id="cve">
+ <summary><span class="sicon v-cve"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></span><span class="stitle">Vulnerability / CVE</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item crit">
+ <div class="thumb v-cve"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-crit">🔴 Critical</span></div>
+  <h3>Coinbase confirms a Christmas Day exploit of a deposit-processing bug that drained corporate funds</h3>
+  <p class="why">Live exploitation of a platform bug on 25 Dec to steal funds · Patched, but no technical details released</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Vulnerability details</dt><dd><ul class="pts"><li>Coinbase</li><li>Deposit-processing bug <mark class="h-bad">exploited</mark> on 25 Dec (Christmas Day)</li><li>Now patched</li><li>Coinbase calls the loss small and has not given a figure</li><li>On-chain trackers estimate about 80 to 86 million dollars in USDC moved across roughly 40 wallets</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>Attackers abused a flaw in how Coinbase processes deposits to withdraw the exchange's own corporate funds</li><li>Coinbase says customer funds were not affected</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>Coinbase has not explained how the bug was used or released technical details</li><li>Blockchain researchers tracked large USDC withdrawals over a few hours and coordinated with Bybit to freeze about 604,000 dollars that reached deposit addresses there</li></ul></dd><dt>4. Affected configurations</dt><dd><ul class="pts"><li>Coinbase corporate funds</li><li>Coinbase says customer funds and corporate operations were not impacted</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Theft of corporate funds (amount unconfirmed by Coinbase; trackers estimate about 85.6 million dollars)</li><li>No customer-fund impact reported</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Crypto platforms: add invariant and reconciliation checks on deposit-crediting logic and alert on anomalous withdrawal spikes.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Rehearse rapid cross-exchange coordination to freeze stolen funds, as happened with Bybit here.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Watch for copycat abuse of deposit and accounting bugs over the holiday period.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a><a class="btn" href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article><p class="also"><b>Also seen:</b> Ongoing, reported earlier: Microsoft Exchange Server SE OWA XSS <mark class="h-cve">CVE-2026-145693</mark> still <mark class="h-bad">exploited</mark> with <mark class="h-bad">no patch</mark>; ServiceNow AI Platform <mark class="h-cve">CVE-2026-138442</mark> and Apple iOS <mark class="h-cve">CVE-2026-145459</mark> <mark class="h-kev">KEV</mark> deadlines fall today, 25 Dec</p></div>
+</details><details class="sec" open id="dependency">
+ <summary><span class="sicon v-dep"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></span><span class="stitle">Vulnerable Dependency</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-dep"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Backdoor planted in the Anacron package shipped with Debian, Ubuntu and Kali (<mark class="h-cve">CVE-2026-159651</mark>)</h3>
+  <p class="why">Supply-chain backdoor in a widely shipped Linux package · Local privilege escalation to root.</p>
+  <div class="score"><span class="ep" title="EPSS CVE-2026-159651: 0.4% chance of exploitation in 30 days, 39% percentile">EPSS <span class="meter med sm"><span style="width:3%"></span></span><b class="mv med">0.4%</b> <small>· 39% pct</small></span></div>
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li><mark class="h-cve">CVE-2026-159651</mark></li><li>Anacron 2.3-46 through 2.3-53 (Debian unstable / testing / experimental)</li><li>Also reached Ubuntu 26.10 and Kali Linux</li><li>Found by Google during a Debian package audit</li><li>Debian 13 'Trixie' stable (2.3-43) is unaffected</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>Malicious code was slipped into the Anacron package, creating a hidden local privilege-escalation path to root</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>The backdoor checks for a 4 KB file in /tmp with a time-derived name, compares the file's hash against a value hidden in an error message and, on a match, abuses Anacron's email-notification feature to run the file's contents as a command with root privileges</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Systems that installed Anacron 2.3-46 to 2.3-53 from Debian unstable / testing / experimental, Ubuntu 26.10 (Stonking) or Kali Linux</li><li>Debian 13 stable is not affected</li><li>It is unclear whether any downstream distributions pulled in the affected package</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Local privilege escalation to root</li><li>It is currently unclear whether the backdoor was ever used in attacks</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Upgrade Anacron to a fixed package: Debian 2.3-53.1, Ubuntu 2.3-50ubuntu1.1 (26.10) or Kali's updated package.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Audit affected hosts for a suspicious ~4 KB file in /tmp and for unexpected root command execution via Anacron.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Avoid shipping packages from Debian unstable or testing on production systems.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a><a class="btn" href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article></div>
+</details><details class="sec" open id="ransomware">
+ <summary><span class="sicon v-ran"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><path d="M12 15v2"/></svg></span><span class="stitle">Ransomware</span><span class="scount">0</span></summary>
+ <div class="sbody"><p class="empty">No new items today.</p><div class="fillq"><span class="fk">📘 Guidance</span><p>Ransomware crews time attacks for holidays and weekends when staffing is thin · Confirm offline, tested, restorable backups, verify incident-response on-call and escalation coverage over the break, and keep phishing-resistant MFA and least-privilege remote access on every internet-facing entry point</p><span class="fby">— CISA #StopRansomware guidance</span><a class="btn sm" href="https://www.cisa.gov/stopransomware" target="_blank" rel="noopener noreferrer"><svg class="ic " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>CISA</a></div></div>
+</details><details class="sec" open id="phishing">
+ <summary><span class="sicon v-phi"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="stitle">Phishing / Malware</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-phi"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Lazarus Group deploys a rewritten BLINDINGCAN backdoor via job-offer phishing</h3>
+  <p class="why">North Korea-linked espionage malware with new browser-credential theft · Reported 25 Dec.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Lazarus Group (North Korea)</li><li>Rewritten BLINDINGCAN backdoor</li><li>Delivered by phishing documents posing as job offers and postings</li><li>Observed against a machine in Japan in November</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>Lazarus has rewritten its BLINDINGCAN backdoor and added the ability to steal modern browser secrets</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>Phishing emails carry documents that pose as job offers and postings</li><li>The rewritten backdoor can retrieve the app_bound_encrypted_key value that Chrome and Edge use to protect cookies and saved passwords</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Targeted individuals (observed against a machine in Japan)</li><li>Chrome and Edge cookie and saved-password stores</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Backdoor access plus theft of browser cookies and saved passwords, enabling session hijacking and follow-on intrusion</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Train staff on recruiter and job-offer lures; treat unexpected 'job posting' documents with suspicion.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Deploy EDR detections for BLINDINGCAN and for access to Chrome / Edge app-bound encryption keys.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Use hardware-backed, phishing-resistant MFA so stolen cookies alone do not grant access.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article></div>
+</details><details class="sec" open id="actors">
+ <summary><span class="sicon v-act"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></span><span class="stitle">Threat Actors</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-act"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18"/><path d="M6 11l1.5-6h9L18 11"/><circle cx="8" cy="16" r="2.5"/><circle cx="16" cy="16" r="2.5"/><path d="M10.5 16h3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span></div>
+  <h3>Unknown operator abuses an Indonesian university firewall to scan 351,000+ WordPress sites (AI-assisted)</h3>
+  <p class="why">Large, apparently AI-assisted WordPress scanning and web-shell campaign · Reported 25 Dec.</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>Unattributed operator</li><li>Infrastructure on an Indonesian university's FreeBSD / OPNsense firewall (live since 22 Dec)</li><li>Reported 25 Dec by Censys</li><li>Attribution unknown (build paths reference a macOS user 'alireza' and '/root/anbar/', and a UTC+03:30 offset overlaps Iran Standard Time)</li></ul></dd><dt>2. Issue</dt><dd><ul class="pts"><li>An unknown operator used a university's firewall as attack infrastructure to hunt for vulnerable WordPress plugins at scale</li></ul></dd><dt>3. How it is exploited</dt><dd><ul class="pts"><li>The firewall served the operator's working directory, web-shell payloads and callback listeners</li><li>It scanned for the Contact Form 7 Drag-and-Drop Multiple File Upload plugin (351,000+ sites), Forminator (54,029) and File Manager (24,995), then uploaded an .htaccess file to re-enable PHP execution in the upload folder</li><li>Per Censys, 7 of the 15 compiled scanners reference a temporary path tied to OpenCode, an open-source AI coding agent, a hallmark of an AI-assisted operation</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Internet-facing WordPress sites running the targeted plugins</li><li>Web shells were established on six sites tied to five organisations</li><li>Documented successful compromises are relatively small</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Web-shell access on a small number of sites, plus mass reconnaissance of 351,000+ WordPress sites</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Patch or remove the targeted WordPress plugins (Contact Form 7 file-upload add-on, Forminator, File Manager).</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Block PHP execution in upload directories and alert on new .htaccess files there.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Hunt for unexpected web shells and for scanning from the attacker infrastructure below.</span></li></ul></div>
+  <div class="iocs"><h4>IOCs <small>defanged — do not open</small></h4><div class="chips"><span class="chip">103.69.197[.]43</span><span class="chip">103.69.197[.]44</span></div></div>
+  <div class="srcs"><a class="btn" href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>The Hacker News</a></div>
+ </div>
+</article></div>
+</details><details class="sec" open id="breaches">
+ <summary><span class="sicon v-bre"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="stitle">Data Breaches</span><span class="scount">1</span></summary>
+ <div class="sbody"><article class="item high">
+ <div class="thumb v-bre"><svg class="ic " width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+ <div class="ibody">
+  <div class="badges"><span class="pill p-high">🟠 High</span><span class="pill p-recent">Recent (23 Dec)</span></div>
+  <h3>KFC Japan breach may expose up to 17.45 million customers</h3>
+  <p class="why">Large consumer breach via a third-party cloud analytics service · Recent (23 Dec).</p>
+  
+  <details class="more"><summary>Full details</summary><dl><dt>1. Details</dt><dd><ul class="pts"><li>KFC Japan</li><li>Third-party cloud analytics service breached</li><li>Unauthorized access 18 Dec, discovered 19 Dec, disclosed just before Christmas Eve</li><li>Up to 17.45 million (the population under investigation, not a confirmed victim count)</li></ul></dd><dt>2. What was exposed</dt><dd><ul class="pts"><li>Attackers breached a third-party analytics service used by KFC Japan's mobile app and extracted customer data</li></ul></dd><dt>3. How access was gained</dt><dd><ul class="pts"><li>Unauthorized access to the third-party cloud analytics service on 18 Dec</li><li>KFC discovered data-extraction activity the next day and blocked the access route with its cloud provider</li></ul></dd><dt>4. Affected</dt><dd><ul class="pts"><li>Up to 17.45 million KFC Japan app members</li><li>Exposed data may include membership numbers, names, phone numbers, dates of birth, some email addresses, and prepaid card numbers and PINs</li><li>No credit-card data is stored, and the app uses email-based authentication without stored passwords</li></ul></dd><dt>5. Impact</dt><dd><ul class="pts"><li>Potential exposure of personal data and prepaid-card details</li><li>KFC suspended some prepaid-card functions over fraud risk and notified Japan's Personal Information Protection Commission</li></ul></dd></dl></details>
+  <div class="recs"><h4>Recommendations</h4><ul><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Affected members: watch for phishing and prepaid-card fraud and monitor accounts.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>KFC: finish scoping, notify confirmed victims, and review third-party analytics data-sharing and retention.</span></li><li><svg class="ic ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Organisations: inventory what customer data third-party analytics vendors hold and can access.</span></li></ul></div>
+  
+  <div class="srcs"><a class="btn" href="https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>BleepingComputer</a><a class="btn" href="https://securityaffairs.com/206366/uncategorized/kfc-japan-data-breach-may-expose-personal-information-of-17-45-million-users.html" target="_blank" rel="noopener noreferrer"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Security Affairs</a></div>
+ </div>
+</article></div>
+</details>
+
+<section class="summary">
+ <h2>Summary to forward <button class="copy" type="button" onclick="copySummary(this)"><svg class="ic " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>Copy</button></h2>
+ <ul class="pts sum"><li>Coinbase confirmed a Christmas Day exploit of a deposit-processing bug used to steal its own corporate funds; it says customer funds were safe and the bug is patched, while on-chain trackers estimate about 85.6 million dollars moved</li><li>Google disclosed a backdoor, <mark class="h-cve">CVE-2026-159651</mark>, planted in the Anacron package shipped with Debian, Ubuntu and Kali, a local root privilege-escalation path that distributions fixed between 23 and 25 December</li><li>Lazarus is spreading a rewritten BLINDINGCAN backdoor through job-offer phishing that now steals Chrome and Edge cookies and passwords, and an unknown, apparently AI-assisted operator abused an Indonesian university's firewall to scan more than 351,000 WordPress sites</li><li>KFC Japan warned that a breach of a third-party analytics service may affect up to 17.45 million app members</li></ul>
+</section>
+<p class="foot">IOCs are defanged. Sources: approved feeds only.</p>
+</div>
+<script>
+function copySummary(b){
+ var t=[].map.call(document.querySelectorAll(".summary .sum li"),function(l){return "• "+l.innerText;}).join("\n");
+ try{navigator.clipboard.writeText(t).then(function(){b.lastChild.textContent="Copied";});}catch(e){}
+}
+// "#snapshot": dark theme, banner + overview only, and record the height for the Chat picture
+if(location.hash==="#snapshot"){var r=document.documentElement;r.setAttribute("data-theme","dark");r.classList.add("snap");
+ var g=document.querySelector(".grid");r.setAttribute("data-shot-h",Math.ceil(g.getBoundingClientRect().bottom+window.scrollY+20));}
+</script>
+</body>
+</html>
